@@ -1,8 +1,7 @@
 import {
   bills,
   tags,
-  dietSessions,
-  createMiraiStances,
+  councilSessions,
   createBillsTags,
   createInterviewConfig,
   createInterviewQuestions,
@@ -25,13 +24,13 @@ import { createAdminClient, clearAllData } from "../shared/helper";
 
 async function seedDatabase() {
   const supabase = createAdminClient();
-  console.log("🌱 Starting database seeding...");
+  console.log("Starting database seeding...");
 
   try {
     await clearAllData(supabase);
 
     // Insert tags
-    console.log("🏷️  Inserting tags...");
+    console.log("Inserting tags...");
     const { data: insertedTags, error: tagsError } = await supabase
       .from("tags")
       .insert(tags)
@@ -45,27 +44,32 @@ async function seedDatabase() {
       throw new Error("No tags were inserted");
     }
 
-    console.log(`✅ Inserted ${insertedTags.length} tags`);
+    console.log(`Inserted ${insertedTags.length} tags`);
 
-    // Insert diet sessions
-    console.log("🏛️  Inserting diet sessions...");
-    const { data: insertedDietSessions, error: dietSessionsError } =
-      await supabase.from("diet_sessions").insert(dietSessions).select("id");
+    // Insert council sessions
+    console.log("Inserting council sessions...");
+    const { data: insertedCouncilSessions, error: councilSessionsError } =
+      await supabase
+        .from("council_sessions")
+        .insert(councilSessions)
+        .select("id");
 
-    if (dietSessionsError) {
+    if (councilSessionsError) {
       throw new Error(
-        `Failed to insert diet sessions: ${dietSessionsError.message}`
+        `Failed to insert council sessions: ${councilSessionsError.message}`
       );
     }
 
-    if (!insertedDietSessions) {
-      throw new Error("No diet sessions were inserted");
+    if (!insertedCouncilSessions) {
+      throw new Error("No council sessions were inserted");
     }
 
-    console.log(`✅ Inserted ${insertedDietSessions.length} diet sessions`);
+    console.log(
+      `Inserted ${insertedCouncilSessions.length} council sessions`
+    );
 
     // Insert bills
-    console.log("📄 Inserting bills...");
+    console.log("Inserting bills...");
     const { data: insertedBills, error: billsError } = await supabase
       .from("bills")
       .insert(bills)
@@ -79,36 +83,40 @@ async function seedDatabase() {
       throw new Error("No bills were inserted");
     }
 
-    console.log(`✅ Inserted ${insertedBills.length} bills`);
+    console.log(`Inserted ${insertedBills.length} bills`);
 
-    // Link first 3 bills to the 219 diet session (current session)
-    const session219Id = insertedDietSessions[0]?.id;
-    if (session219Id) {
+    // Link first 3 bills to the current council session
+    const currentSessionId = insertedCouncilSessions[0]?.id;
+    if (currentSessionId) {
       const billsToLink = insertedBills.slice(0, 3);
       for (const bill of billsToLink) {
         await supabase
           .from("bills")
-          .update({ diet_session_id: session219Id })
+          .update({ council_session_id: currentSessionId })
           .eq("id", bill.id);
       }
-      console.log(`🔗 Linked ${billsToLink.length} bills to 219 diet session`);
+      console.log(
+        `Linked ${billsToLink.length} bills to current council session`
+      );
     }
 
-    // Link last 5 bills to the 218 diet session (previous session)
-    const session218Id = insertedDietSessions[1]?.id;
-    if (session218Id) {
-      const bills218 = insertedBills.slice(-5);
-      for (const bill of bills218) {
+    // Link remaining bills to the previous council session
+    const previousSessionId = insertedCouncilSessions[1]?.id;
+    if (previousSessionId) {
+      const previousBills = insertedBills.slice(3);
+      for (const bill of previousBills) {
         await supabase
           .from("bills")
-          .update({ diet_session_id: session218Id })
+          .update({ council_session_id: previousSessionId })
           .eq("id", bill.id);
       }
-      console.log(`🔗 Linked ${bills218.length} bills to 218 diet session`);
+      console.log(
+        `Linked ${previousBills.length} bills to previous council session`
+      );
     }
 
     // Insert bill_contents
-    console.log("📚 Inserting bill contents...");
+    console.log("Inserting bill contents...");
     const billContents = createBillContents(insertedBills);
 
     const { data: insertedContents, error: contentsError } = await supabase
@@ -126,31 +134,10 @@ async function seedDatabase() {
       throw new Error("No bill contents were inserted");
     }
 
-    console.log(`✅ Inserted ${insertedContents.length} bill contents`);
+    console.log(`Inserted ${insertedContents.length} bill contents`);
 
-    // Insert mirai_stances
-    console.log("🎯 Inserting mirai stances...");
-    const miraiStances = createMiraiStances(insertedBills);
-
-    const { data: insertedStances, error: stancesError } = await supabase
-      .from("mirai_stances")
-      .insert(miraiStances)
-      .select("id");
-
-    if (stancesError) {
-      throw new Error(
-        `Failed to insert mirai stances: ${stancesError.message}`
-      );
-    }
-
-    if (!insertedStances) {
-      throw new Error("No mirai stances were inserted");
-    }
-
-    console.log(`✅ Inserted ${insertedStances.length} mirai stances`);
-
-    // Insert bills_tags (関連付け)
-    console.log("🔗 Inserting bills-tags relations...");
+    // Insert bills_tags
+    console.log("Inserting bills-tags relations...");
     const billsTags = createBillsTags(insertedBills, insertedTags);
 
     const { data: insertedBillsTags, error: billsTagsError } = await supabase
@@ -168,10 +155,10 @@ async function seedDatabase() {
       throw new Error("No bills-tags relations were inserted");
     }
 
-    console.log(`✅ Inserted ${insertedBillsTags.length} bills-tags relations`);
+    console.log(`Inserted ${insertedBillsTags.length} bills-tags relations`);
 
     // Insert interview config (for first bill)
-    console.log("💬 Inserting interview config...");
+    console.log("Inserting interview config...");
     const interviewConfigData = createInterviewConfig(insertedBills);
     let insertedQuestionsCount = 0;
     let insertedSessionsCount = 0;
@@ -192,12 +179,10 @@ async function seedDatabase() {
       }
 
       if (insertedConfig) {
-        console.log(`✅ Inserted interview config`);
+        console.log("Inserted interview config");
 
         // Insert interview questions
-        console.log("❓ Inserting interview questions...");
         const questionsData = createInterviewQuestions(insertedConfig.id);
-
         const { data: insertedQuestions, error: questionsError } =
           await supabase
             .from("interview_questions")
@@ -212,17 +197,16 @@ async function seedDatabase() {
 
         if (insertedQuestions) {
           insertedQuestionsCount = insertedQuestions.length;
-          console.log(`✅ Inserted ${insertedQuestionsCount} interview questions`);
+          console.log(`Inserted ${insertedQuestionsCount} interview questions`);
         }
 
         // Insert interview sessions
-        console.log("🗣️ Inserting interview sessions...");
         const sessionsData = createInterviewSessions(insertedConfig.id);
-
-        const { data: insertedSessions, error: sessionsError } = await supabase
-          .from("interview_sessions")
-          .insert(sessionsData)
-          .select("id");
+        const { data: insertedSessions, error: sessionsError } =
+          await supabase
+            .from("interview_sessions")
+            .insert(sessionsData)
+            .select("id");
 
         if (sessionsError) {
           throw new Error(
@@ -232,13 +216,10 @@ async function seedDatabase() {
 
         if (insertedSessions && insertedSessions.length > 0) {
           insertedSessionsCount = insertedSessions.length;
-          console.log(`✅ Inserted ${insertedSessionsCount} interview sessions`);
+          console.log(`Inserted ${insertedSessionsCount} interview sessions`);
 
-          // Insert interview messages
-          console.log("💬 Inserting interview messages...");
           const sessionIds = insertedSessions.map((s) => s.id);
           const messagesData = createInterviewMessages(sessionIds);
-
           const { data: insertedMessages, error: messagesError } =
             await supabase
               .from("interview_messages")
@@ -253,17 +234,17 @@ async function seedDatabase() {
 
           if (insertedMessages) {
             insertedMessagesCount = insertedMessages.length;
-            console.log(`✅ Inserted ${insertedMessagesCount} interview messages`);
+            console.log(
+              `Inserted ${insertedMessagesCount} interview messages`
+            );
           }
 
-          // Insert interview reports
-          console.log("📊 Inserting interview reports...");
           const reportsData = createInterviewReports(sessionIds);
-
-          const { data: insertedReports, error: reportsError } = await supabase
-            .from("interview_report")
-            .insert(reportsData)
-            .select("id");
+          const { data: insertedReports, error: reportsError } =
+            await supabase
+              .from("interview_report")
+              .insert(reportsData)
+              .select("id");
 
           if (reportsError) {
             throw new Error(
@@ -273,11 +254,11 @@ async function seedDatabase() {
 
           if (insertedReports) {
             insertedReportsCount = insertedReports.length;
-            console.log(`✅ Inserted ${insertedReportsCount} interview reports`);
+            console.log(`Inserted ${insertedReportsCount} interview reports`);
           }
 
-          // Insert demo session, messages, and report with fixed IDs
-          console.log("🎯 Inserting demo data with fixed IDs...");
+          // Insert demo data with fixed IDs
+          console.log("Inserting demo data...");
 
           const demoSession = createDemoSession(insertedConfig.id);
           const { error: demoSessionError } = await supabase
@@ -312,13 +293,13 @@ async function seedDatabase() {
             );
           }
 
-          console.log(`✅ Inserted demo data`);
-          console.log(`   Demo report URL: /report/${DEMO_REPORT_ID}/chat-log`);
+          console.log("Inserted demo data");
+          console.log(`  Demo report URL: /report/${DEMO_REPORT_ID}/chat-log`);
 
-          // Insert additional demo sessions, messages, and reports (for 4 role types)
-          console.log("🎭 Inserting additional demo data for all role types...");
-
-          const additionalDemoSessions = createAdditionalDemoSessions(insertedConfig.id);
+          // Insert additional demo sessions for all role types
+          const additionalDemoSessions = createAdditionalDemoSessions(
+            insertedConfig.id
+          );
           const { error: additionalSessionsError } = await supabase
             .from("interview_sessions")
             .insert(additionalDemoSessions);
@@ -351,24 +332,31 @@ async function seedDatabase() {
             );
           }
 
-          console.log(`✅ Inserted additional demo data for all 4 role types`);
-          console.log(`   subject_expert: /report/${DEMO_REPORT_ID}/chat-log`);
-          console.log(`   work_related: /report/${DEMO_REPORT_ID_WORK}/chat-log`);
-          console.log(`   daily_life_affected: /report/${DEMO_REPORT_ID_DAILY}/chat-log`);
-          console.log(`   general_citizen: /report/${DEMO_REPORT_ID_CITIZEN}/chat-log`);
+          console.log("Inserted additional demo data for all role types");
+          console.log(
+            `  subject_expert: /report/${DEMO_REPORT_ID}/chat-log`
+          );
+          console.log(
+            `  work_related: /report/${DEMO_REPORT_ID_WORK}/chat-log`
+          );
+          console.log(
+            `  daily_life_affected: /report/${DEMO_REPORT_ID_DAILY}/chat-log`
+          );
+          console.log(
+            `  general_citizen: /report/${DEMO_REPORT_ID_CITIZEN}/chat-log`
+          );
         }
       }
     } else {
-      console.log("⚠️ Skipped interview config (no bills found)");
+      console.log("Skipped interview config (no bills found)");
     }
 
-    console.log("🎉 Database seeding completed successfully!");
-    console.log("\n📊 Summary:");
-    console.log(`  Diet Sessions: ${insertedDietSessions.length}`);
+    console.log("Database seeding completed successfully!");
+    console.log("\nSummary:");
+    console.log(`  Council Sessions: ${insertedCouncilSessions.length}`);
     console.log(`  Tags: ${insertedTags.length}`);
     console.log(`  Bills: ${insertedBills.length}`);
     console.log(`  Bill Contents: ${insertedContents.length}`);
-    console.log(`  Mirai Stances: ${insertedStances.length}`);
     console.log(`  Bills-Tags Relations: ${insertedBillsTags.length}`);
     console.log(`  Interview Config: ${interviewConfigData ? 1 : 0}`);
     console.log(`  Interview Questions: ${insertedQuestionsCount}`);
@@ -376,10 +364,9 @@ async function seedDatabase() {
     console.log(`  Interview Messages: ${insertedMessagesCount}`);
     console.log(`  Interview Reports: ${insertedReportsCount}`);
   } catch (error) {
-    console.error("❌ Error seeding database:", error);
+    console.error("Error seeding database:", error);
     process.exit(1);
   }
 }
 
-// Run the seed function
 seedDatabase();

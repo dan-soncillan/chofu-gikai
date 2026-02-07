@@ -1,4 +1,4 @@
-import { createAdminClient } from "@mirai-gikai/supabase";
+import { createAdminClient } from "@chofu-gikai/supabase";
 
 /**
  * 議案に紐づくタグIDの配列を取得する

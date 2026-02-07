@@ -1,5 +1,5 @@
 import "client-only";
-import { createBrowserClient } from "@mirai-gikai/supabase";
+import { createBrowserClient } from "@chofu-gikai/supabase";
 import { checkAdminPermission } from "@/lib/auth/permissions";
 
 const supabase = createBrowserClient();

@@ -1,4 +1,4 @@
-import { createAdminClient } from "@mirai-gikai/supabase";
+import { createAdminClient } from "@chofu-gikai/supabase";
 import type { Bill } from "../types";
 
 export async function getBillById(id: string): Promise<Bill | null> {

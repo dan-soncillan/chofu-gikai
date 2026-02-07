@@ -1,4 +1,4 @@
-import { createAdminClient } from "@mirai-gikai/supabase";
+import { createAdminClient } from "@chofu-gikai/supabase";
 import { requireAdmin } from "@/features/auth/lib/auth-server";
 import type { BillContent } from "../types/bill-contents";
 

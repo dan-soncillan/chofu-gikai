@@ -1,4 +1,4 @@
-import type { createAdminClient } from "@mirai-gikai/supabase";
+import type { createAdminClient } from "@chofu-gikai/supabase";
 
 type SupabaseClient = ReturnType<typeof createAdminClient>;
 

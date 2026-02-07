@@ -1,8 +1,7 @@
-import type { BillStatusEnum, HouseEnum } from "../../../shared/types";
+import type { BillStatusEnum } from "../../../shared/types";
 
 interface BillStatusProgressProps {
   status: BillStatusEnum;
-  originatingHouse: HouseEnum;
   statusNote?: string | null;
 }
 
@@ -18,22 +17,23 @@ interface ProgressStepProps {
   isPreparing: boolean;
 }
 
-// 基本ステップ定義
+// 地方議会向けステップ定義
 const BASE_STEPS = [
-  { label: "法案\n提出" },
-  { label: "衆議院\n審議" },
-  { label: "参議院\n審議" },
-  { label: "法案\n成立" },
+  { label: "議案\n提出" },
+  { label: "委員会\n付託" },
+  { label: "委員会\n審議" },
+  { label: "本会議\n議決" },
 ] as const;
 
 // ステップ番号マッピング
 const STATUS_TO_STEP: Record<BillStatusEnum, number> = {
   preparing: 0,
-  introduced: 1,
-  in_originating_house: 2,
-  in_receiving_house: 3,
-  enacted: 4,
+  submitted: 1,
+  in_committee: 2,
+  in_plenary: 3,
+  approved: 4,
   rejected: 4,
+  withdrawn: 0,
 } as const;
 
 // プログレス比率の計算
@@ -101,14 +101,13 @@ function ProgressStep({
 
 export function BillStatusProgress({
   status,
-  originatingHouse,
   statusNote,
 }: BillStatusProgressProps) {
   const isPreparing = status === "preparing";
   const currentStep = STATUS_TO_STEP[status] ?? 0;
 
   const getStatusMessage = (): string => {
-    if (isPreparing) return "法案提出前";
+    if (isPreparing) return "議案提出前";
     return statusNote || "";
   };
 
@@ -117,23 +116,13 @@ export function BillStatusProgress({
     return stepNumber <= currentStep ? "active" : "inactive";
   };
 
-  // 発議院に応じてステップ順序を調整
-  const getOrderedSteps = () => {
-    const steps = [...BASE_STEPS];
-    if (originatingHouse === "HC") {
-      [steps[1], steps[2]] = [steps[2], steps[1]];
-    }
-    return steps;
-  };
-
-  const orderedSteps = getOrderedSteps();
   const progressWidth = PROGRESS_RATIOS[currentStep] * 100;
 
   const statusMessage = getStatusMessage();
 
   return (
     <>
-      <h2 className="text-[22px] font-bold mb-4">👉 審議のステータス</h2>
+      <h2 className="text-[22px] font-bold mb-4">審議のステータス</h2>
       <div className="bg-white rounded-lg border p-6">
         <div className="flex flex-col items-center gap-7">
           {/* ステータスメッセージバッジ */}
@@ -154,7 +143,7 @@ export function BillStatusProgress({
 
             {/* ステップドット */}
             <div className="relative flex justify-around">
-              {orderedSteps.map((step, index) => {
+              {BASE_STEPS.map((step, index) => {
                 const stepNumber = index + 1;
                 const isActive = getStepState(stepNumber) === "active";
 

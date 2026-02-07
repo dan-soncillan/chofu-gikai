@@ -1,4 +1,4 @@
-import type { Database } from "@mirai-gikai/supabase";
+import type { Database } from "@chofu-gikai/supabase";
 import { z } from "zod";
 
 // 既存の型を再利用

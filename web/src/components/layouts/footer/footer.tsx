@@ -20,10 +20,10 @@ export function Footer() {
 function FooterLogoSection() {
   return (
     <div className="flex flex-col items-center text-center mb-9">
-      <Link href="/" aria-label="みらい議会 トップページ">
+      <Link href="/" aria-label="調布市議会ウォッチ トップページ">
         <Image
           src="/img/logo.svg"
-          alt="みらい議会"
+          alt="調布市議会ウォッチ"
           width={150}
           height={128}
           className="h-auto"
@@ -73,7 +73,7 @@ function FooterPolicies() {
             >
               {policy.label}
             </Link>
-            {index < policyLinks.length - 1 ? <span>｜</span> : null}
+            {index < policyLinks.length - 1 ? <span>|</span> : null}
           </li>
         ))}
       </ul>
@@ -84,7 +84,7 @@ function FooterPolicies() {
 function FooterCopyright() {
   return (
     <div className="text-center text-sm font-medium text-slate-800">
-      © 2025 Team Mirai All rights Reserved
+      調布市議会ウォッチ
     </div>
   );
 }

@@ -1,6 +1,6 @@
 "use server";
 
-import { createAdminClient } from "@mirai-gikai/supabase";
+import { createAdminClient } from "@chofu-gikai/supabase";
 import { requireAdmin } from "@/features/auth/lib/auth-server";
 import { invalidateWebCache } from "@/lib/utils/cache-invalidation";
 import { type InterviewConfigInput, interviewConfigSchema } from "../types";
@@ -10,7 +10,7 @@ export type InterviewConfigResult =
   | { success: false; error: string };
 
 /**
- * 同じ法案の他の公開設定を非公開にする
+ * 同じ議案の他の公開設定を非公開にする
  */
 async function closeOtherPublicConfigs(
   supabase: ReturnType<typeof createAdminClient>,

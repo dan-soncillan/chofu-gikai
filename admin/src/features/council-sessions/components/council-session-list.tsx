@@ -1,0 +1,26 @@
+import type { CouncilSession } from "../types";
+import { CouncilSessionItem } from "./council-session-item";
+
+type CouncilSessionListProps = {
+  sessions: CouncilSession[];
+};
+
+export function CouncilSessionList({ sessions }: CouncilSessionListProps) {
+  return (
+    <div className="space-y-4">
+      <h2 className="text-lg font-semibold">
+        議会会期一覧 ({sessions.length}件)
+      </h2>
+
+      {sessions.length === 0 ? (
+        <p className="text-gray-500">議会会期がありません</p>
+      ) : (
+        <div className="space-y-2">
+          {sessions.map((session) => (
+            <CouncilSessionItem key={session.id} session={session} />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

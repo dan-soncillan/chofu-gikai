@@ -9,8 +9,8 @@ type FooterLinkItem = {
 
 const links: FooterLinkItem[] = [
   {
-    label: "チームみらいについて",
-    href: EXTERNAL_LINKS.TEAM_MIRAI_ABOUT,
+    label: "調布市議会 公式サイト",
+    href: EXTERNAL_LINKS.CHOFU_GIKAI,
     external: true,
   },
   {
@@ -22,11 +22,6 @@ const links: FooterLinkItem[] = [
     label: "プライバシーポリシー",
     href: "/privacy",
     external: false,
-  },
-  {
-    label: "よくあるご質問",
-    href: EXTERNAL_LINKS.FAQ,
-    external: true,
   },
 ];
 
@@ -56,7 +51,7 @@ export function DesktopMenuLinks() {
           lineHeight: "1.48em",
         }}
       >
-        © 2025 Team Mirai
+        調布市議会ウォッチ
       </p>
     </div>
   );

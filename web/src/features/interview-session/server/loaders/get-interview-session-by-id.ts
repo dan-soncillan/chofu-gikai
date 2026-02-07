@@ -1,6 +1,6 @@
 import "server-only";
 
-import { createAdminClient } from "@mirai-gikai/supabase";
+import { createAdminClient } from "@chofu-gikai/supabase";
 import type { InterviewSession } from "../../shared/types";
 import {
   getAuthenticatedUser,

@@ -14,7 +14,7 @@ export function DesktopMenuLogo() {
       <div className="relative w-[116px] h-[98.38px]">
         <Image
           src="/img/logo.svg"
-          alt="みらい議会ロゴ"
+          alt="調布市議会ウォッチ ロゴ"
           fill
           className="object-contain"
           priority
@@ -31,7 +31,7 @@ export function DesktopMenuLogo() {
             letterSpacing: "0.1em",
           }}
         >
-          みらい議会
+          調布市議会ウォッチ
         </h1>
         <p
           className="font-bold text-black"
@@ -40,7 +40,7 @@ export function DesktopMenuLogo() {
             lineHeight: "2em",
           }}
         >
-          国会の議論をわかりやすく
+          市議会の議論をわかりやすく
         </p>
       </div>
     </Link>

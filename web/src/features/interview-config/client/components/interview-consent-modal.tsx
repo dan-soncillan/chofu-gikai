@@ -118,10 +118,10 @@ export function InterviewConsentModal({
 
         <div className="space-y-4 mt-4">
           <p className="text-sm font-bold">
-            回答データは党内での政策検討に利用します。
+            回答データは政策検討に利用します。
           </p>
           <p className="text-sm font-bold leading-[22px]">
-            インタビュー内容はのちにみらい議会上に公開される場合があります。個人情報および機密情報の記載はお控えください。
+            インタビュー内容はのちに調布市議会ウォッチ上に公開される場合があります。個人情報および機密情報の記載はお控えください。
           </p>
 
           <div className="border border-black rounded-lg p-4">

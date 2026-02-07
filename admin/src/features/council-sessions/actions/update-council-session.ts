@@ -1,0 +1,68 @@
+"use server";
+
+import { createAdminClient } from "@chofu-gikai/supabase";
+import { requireAdmin } from "@/features/auth/lib/auth-server";
+import { invalidateWebCache } from "@/lib/utils/cache-invalidation";
+import type { UpdateCouncilSessionInput } from "../types";
+
+export async function updateCouncilSession(input: UpdateCouncilSessionInput) {
+  try {
+    await requireAdmin();
+
+    const supabase = createAdminClient();
+
+    // バリデーション
+    if (!input.name || input.name.trim().length === 0) {
+      return { error: "会期名を入力してください" };
+    }
+
+    if (!input.start_date) {
+      return { error: "開始日を入力してください" };
+    }
+
+    if (!input.end_date) {
+      return { error: "終了日を入力してください" };
+    }
+
+    // slug のバリデーション（半角英数字とハイフンのみ）
+    if (input.slug && !/^[a-z0-9-]+$/.test(input.slug)) {
+      return {
+        error: "スラッグは半角英小文字、数字、ハイフンのみ使用できます",
+      };
+    }
+
+    // 日付の妥当性チェック
+    const startDate = new Date(input.start_date);
+    const endDate = new Date(input.end_date);
+
+    if (endDate < startDate) {
+      return { error: "終了日は開始日以降の日付を指定してください" };
+    }
+
+    const { data, error } = await supabase
+      .from("council_sessions")
+      .update({
+        name: input.name.trim(),
+        slug: input.slug?.trim() || null,
+        session_type: input.session_type?.trim() || null,
+        start_date: input.start_date,
+        end_date: input.end_date,
+      })
+      .eq("id", input.id)
+      .select()
+      .single();
+
+    if (error) {
+      return { error: `議会会期の更新に失敗しました: ${error.message}` };
+    }
+
+    await invalidateWebCache();
+    return { data };
+  } catch (error) {
+    console.error("Update diet session error:", error);
+    if (error instanceof Error) {
+      return { error: error.message };
+    }
+    return { error: "議会会期の更新中にエラーが発生しました" };
+  }
+}

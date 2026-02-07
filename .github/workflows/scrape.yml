@@ -1,0 +1,65 @@
+name: Scrape Council Data
+
+on:
+  schedule:
+    # 毎週月曜 15:00 JST (06:00 UTC)
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "Scrape source (voices, city, or all)"
+        required: false
+        default: "all"
+        type: choice
+        options:
+          - all
+          - voices
+          - city
+      summarize:
+        description: "Run AI summarization after scraping"
+        required: false
+        default: false
+        type: boolean
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --filter @chofu-gikai/scraper...
+
+      - name: Run scraper
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          VOICES_BASE_URL: ${{ secrets.VOICES_BASE_URL }}
+          CHOFU_COUNCIL_URL: ${{ secrets.CHOFU_COUNCIL_URL }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          SOURCE="${{ github.event.inputs.source || 'all' }}"
+          if [ "$SOURCE" = "all" ]; then
+            pnpm --filter @chofu-gikai/scraper scrape
+          else
+            pnpm --filter @chofu-gikai/scraper scrape -- --source="$SOURCE"
+          fi
+
+      - name: Run AI summarization
+        if: ${{ github.event.inputs.summarize == 'true' }}
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: pnpm --filter @chofu-gikai/scraper summarize

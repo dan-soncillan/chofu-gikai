@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Form } from "@/components/ui/form";
 
-import type { DietSession } from "@/features/diet-sessions/types";
+import type { CouncilSession } from "@/features/council-sessions/types";
 import { updateBill } from "../actions/update-bill";
 import { useBillForm } from "../hooks/use-bill-form";
 import { type Bill, type BillUpdateInput, billUpdateSchema } from "../types";
@@ -15,32 +15,44 @@ import { BillFormFields } from "./bill-form-fields";
 
 interface BillEditFormProps {
   bill: Bill;
-  dietSessions: DietSession[];
+  councilSessions: CouncilSession[];
 }
 
-export function BillEditForm({ bill, dietSessions }: BillEditFormProps) {
+export function BillEditForm({ bill, councilSessions }: BillEditFormProps) {
   const { isSubmitting, error, handleSubmit, handleCancel } = useBillForm();
 
-  // If bill has no diet_session_id, default to the latest session (first in the list)
-  const defaultDietSessionId =
-    bill.diet_session_id ??
-    (dietSessions.length > 0 ? dietSessions[0].id : null);
+  // If bill has no council_session_id, default to the latest session (first in the list)
+  const defaultCouncilSessionId =
+    bill.council_session_id ??
+    (councilSessions.length > 0 ? councilSessions[0].id : null);
 
   const form = useForm<BillUpdateInput>({
     resolver: zodResolver(billUpdateSchema),
     defaultValues: {
       name: bill.name,
       status: bill.status,
-      originating_house: bill.originating_house,
+      bill_number:
+        ((bill as Record<string, unknown>).bill_number as string | null) ??
+        null,
+      bill_type:
+        ((bill as Record<string, unknown>).bill_type as string | null) ?? null,
+      committee:
+        ((bill as Record<string, unknown>).committee as string | null) ?? null,
+      vote_date:
+        ((bill as Record<string, unknown>).vote_date as string | null) ?? null,
+      vote_result:
+        ((bill as Record<string, unknown>).vote_result as string | null) ??
+        null,
+      source_url:
+        ((bill as Record<string, unknown>).source_url as string | null) ?? null,
       status_note: bill.status_note,
       published_at: bill.published_at
         ? new Date(bill.published_at).toISOString().slice(0, 16)
         : "",
       thumbnail_url: bill.thumbnail_url,
       share_thumbnail_url: bill.share_thumbnail_url,
-      shugiin_url: bill.shugiin_url,
       is_featured: bill.is_featured,
-      diet_session_id: defaultDietSessionId,
+      council_session_id: defaultCouncilSessionId,
     },
   });
 
@@ -62,7 +74,7 @@ export function BillEditForm({ bill, dietSessions }: BillEditFormProps) {
             <BillFormFields
               control={form.control}
               billId={bill.id}
-              dietSessions={dietSessions}
+              councilSessions={councilSessions}
             />
 
             {error && (

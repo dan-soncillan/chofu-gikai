@@ -77,59 +77,77 @@ export type Database = {
       }
       bills: {
         Row: {
+          bill_number: string | null
+          bill_type: string | null
+          committee: string | null
+          council_session_id: string | null
           created_at: string
-          diet_session_id: string | null
           id: string
           is_featured: boolean
+          meeting_minutes_url: string | null
           name: string
-          originating_house: Database["public"]["Enums"]["house_enum"]
           publish_status: Database["public"]["Enums"]["bill_publish_status"]
           published_at: string | null
           share_thumbnail_url: string | null
-          shugiin_url: string | null
+          source_url: string | null
           status: Database["public"]["Enums"]["bill_status_enum"]
           status_note: string | null
+          submitter: string | null
           thumbnail_url: string | null
           updated_at: string
+          vote_date: string | null
+          vote_result: string | null
         }
         Insert: {
+          bill_number?: string | null
+          bill_type?: string | null
+          committee?: string | null
+          council_session_id?: string | null
           created_at?: string
-          diet_session_id?: string | null
           id?: string
           is_featured?: boolean
+          meeting_minutes_url?: string | null
           name: string
-          originating_house: Database["public"]["Enums"]["house_enum"]
           publish_status?: Database["public"]["Enums"]["bill_publish_status"]
           published_at?: string | null
           share_thumbnail_url?: string | null
-          shugiin_url?: string | null
+          source_url?: string | null
           status: Database["public"]["Enums"]["bill_status_enum"]
           status_note?: string | null
+          submitter?: string | null
           thumbnail_url?: string | null
           updated_at?: string
+          vote_date?: string | null
+          vote_result?: string | null
         }
         Update: {
+          bill_number?: string | null
+          bill_type?: string | null
+          committee?: string | null
+          council_session_id?: string | null
           created_at?: string
-          diet_session_id?: string | null
           id?: string
           is_featured?: boolean
+          meeting_minutes_url?: string | null
           name?: string
-          originating_house?: Database["public"]["Enums"]["house_enum"]
           publish_status?: Database["public"]["Enums"]["bill_publish_status"]
           published_at?: string | null
           share_thumbnail_url?: string | null
-          shugiin_url?: string | null
+          source_url?: string | null
           status?: Database["public"]["Enums"]["bill_status_enum"]
           status_note?: string | null
+          submitter?: string | null
           thumbnail_url?: string | null
           updated_at?: string
+          vote_date?: string | null
+          vote_result?: string | null
         }
         Relationships: [
           {
-            foreignKeyName: "bills_diet_session_id_fkey"
-            columns: ["diet_session_id"]
+            foreignKeyName: "bills_council_session_id_fkey"
+            columns: ["council_session_id"]
             isOneToOne: false
-            referencedRelation: "diet_sessions"
+            referencedRelation: "council_sessions"
             referencedColumns: ["id"]
           },
         ]
@@ -250,14 +268,14 @@ export type Database = {
           },
         ]
       }
-      diet_sessions: {
+      council_sessions: {
         Row: {
           created_at: string
           end_date: string
           id: string
           is_active: boolean
           name: string
-          shugiin_url: string | null
+          session_type: string | null
           slug: string | null
           start_date: string
           updated_at: string
@@ -268,7 +286,7 @@ export type Database = {
           id?: string
           is_active?: boolean
           name: string
-          shugiin_url?: string | null
+          session_type?: string | null
           slug?: string | null
           start_date: string
           updated_at?: string
@@ -279,12 +297,47 @@ export type Database = {
           id?: string
           is_active?: boolean
           name?: string
-          shugiin_url?: string | null
+          session_type?: string | null
           slug?: string | null
           start_date?: string
           updated_at?: string
         }
         Relationships: []
+      }
+      council_vote_results: {
+        Row: {
+          bill_id: string
+          created_at: string
+          for_count: number
+          against_count: number
+          abstain_count: number
+          id: string
+        }
+        Insert: {
+          bill_id: string
+          created_at?: string
+          for_count?: number
+          against_count?: number
+          abstain_count?: number
+          id?: string
+        }
+        Update: {
+          bill_id?: string
+          created_at?: string
+          for_count?: number
+          against_count?: number
+          abstain_count?: number
+          id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "council_vote_results_bill_id_fkey"
+            columns: ["bill_id"]
+            isOneToOne: true
+            referencedRelation: "bills"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       interview_configs: {
         Row: {
@@ -510,36 +563,72 @@ export type Database = {
           },
         ]
       }
-      mirai_stances: {
+      scrape_logs: {
         Row: {
-          bill_id: string
-          comment: string | null
           created_at: string
+          error_message: string | null
           id: string
-          type: Database["public"]["Enums"]["stance_type_enum"]
-          updated_at: string
+          records_created: number
+          records_found: number
+          records_updated: number
+          source: string
+          status: string
         }
         Insert: {
-          bill_id: string
-          comment?: string | null
           created_at?: string
+          error_message?: string | null
           id?: string
-          type: Database["public"]["Enums"]["stance_type_enum"]
-          updated_at?: string
+          records_created?: number
+          records_found?: number
+          records_updated?: number
+          source: string
+          status: string
         }
         Update: {
-          bill_id?: string
-          comment?: string | null
+          created_at?: string
+          error_message?: string | null
+          id?: string
+          records_created?: number
+          records_found?: number
+          records_updated?: number
+          source?: string
+          status?: string
+        }
+        Relationships: []
+      }
+      scraped_items: {
+        Row: {
+          bill_id: string | null
+          created_at: string
+          id: string
+          item_type: string
+          processed: boolean
+          raw_data: Json
+          source_url: string
+        }
+        Insert: {
+          bill_id?: string | null
           created_at?: string
           id?: string
-          type?: Database["public"]["Enums"]["stance_type_enum"]
-          updated_at?: string
+          item_type: string
+          processed?: boolean
+          raw_data: Json
+          source_url: string
+        }
+        Update: {
+          bill_id?: string | null
+          created_at?: string
+          id?: string
+          item_type?: string
+          processed?: boolean
+          raw_data?: Json
+          source_url?: string
         }
         Relationships: [
           {
-            foreignKeyName: "mirai_stances_bill_id_fkey"
+            foreignKeyName: "scraped_items_bill_id_fkey"
             columns: ["bill_id"]
-            isOneToOne: true
+            isOneToOne: false
             referencedRelation: "bills"
             referencedColumns: ["id"]
           },
@@ -620,7 +709,7 @@ export type Database = {
         }[]
       }
       is_admin: { Args: never; Returns: boolean }
-      set_active_diet_session: {
+      set_active_council_session: {
         Args: { target_session_id: string }
         Returns: undefined
       }
@@ -628,15 +717,15 @@ export type Database = {
     Enums: {
       bill_publish_status: "draft" | "published" | "coming_soon"
       bill_status_enum:
-        | "introduced"
-        | "in_originating_house"
-        | "in_receiving_house"
-        | "enacted"
-        | "rejected"
         | "preparing"
+        | "submitted"
+        | "in_committee"
+        | "in_plenary"
+        | "approved"
+        | "rejected"
+        | "withdrawn"
       chat_role_enum: "user" | "system" | "assistant"
       difficulty_level_enum: "normal" | "hard"
-      house_enum: "HR" | "HC"
       interview_config_status_enum: "public" | "closed"
       interview_mode_enum: "loop" | "bulk"
       interview_report_role_enum:
@@ -785,16 +874,16 @@ export const Constants = {
     Enums: {
       bill_publish_status: ["draft", "published", "coming_soon"],
       bill_status_enum: [
-        "introduced",
-        "in_originating_house",
-        "in_receiving_house",
-        "enacted",
-        "rejected",
         "preparing",
+        "submitted",
+        "in_committee",
+        "in_plenary",
+        "approved",
+        "rejected",
+        "withdrawn",
       ],
       chat_role_enum: ["user", "system", "assistant"],
       difficulty_level_enum: ["normal", "hard"],
-      house_enum: ["HR", "HC"],
       interview_config_status_enum: ["public", "closed"],
       interview_mode_enum: ["loop", "bulk"],
       interview_report_role_enum: [

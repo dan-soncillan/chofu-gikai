@@ -10,7 +10,7 @@ import {
   useMemo,
   useState,
 } from "react";
-import type { Bill } from "@/features/bills/shared/types";
+import type { BillWithContent } from "@/features/bills/shared/types";
 import { ChatWindow } from "./chat-window";
 
 // アニメーション定数
@@ -21,7 +21,7 @@ const ANIMATION_DURATION = {
 } as const;
 
 interface ChatButtonProps {
-  billContext?: Bill;
+  billContext?: BillWithContent;
   difficultyLevel: string;
   pageContext?: {
     type: "home" | "bill";

@@ -1,4 +1,4 @@
-import { createAdminClient } from "@mirai-gikai/supabase";
+import { createAdminClient } from "@chofu-gikai/supabase";
 import type { InterviewSessionWithDetails } from "../types";
 
 export const SESSIONS_PER_PAGE = 30;

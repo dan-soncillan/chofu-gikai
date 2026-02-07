@@ -1,12 +1,10 @@
-import type { Database } from "@mirai-gikai/supabase";
+import type { Database } from "@chofu-gikai/supabase";
 
 type BillInsert = Database["public"]["Tables"]["bills"]["Insert"];
-type MiraiStanceInsert =
-  Database["public"]["Tables"]["mirai_stances"]["Insert"];
 type TagInsert = Database["public"]["Tables"]["tags"]["Insert"];
 type BillsTagsInsert = Database["public"]["Tables"]["bills_tags"]["Insert"];
-type DietSessionInsert =
-  Database["public"]["Tables"]["diet_sessions"]["Insert"];
+type CouncilSessionInsert =
+  Database["public"]["Tables"]["council_sessions"]["Insert"];
 type InterviewConfigInsert =
   Database["public"]["Tables"]["interview_configs"]["Insert"];
 type InterviewQuestionInsert =
@@ -18,125 +16,159 @@ type InterviewMessageInsert =
 type InterviewReportInsert =
   Database["public"]["Tables"]["interview_report"]["Insert"];
 
-// 国会会期データ
-export const dietSessions: DietSessionInsert[] = [
+// 議会会期データ
+export const councilSessions: CouncilSessionInsert[] = [
   {
-    name: "第219回国会（臨時会）",
-    slug: "219-rinji",
-    shugiin_url:
-      "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/menu.htm",
-    start_date: "2025-10-21",
-    end_date: "2025-12-17",
+    name: "令和7年 第1回 定例会",
+    slug: "r7-1-teireikai",
+    start_date: "2025-03-01",
+    end_date: "2025-03-25",
+    session_type: "regular",
   },
   {
-    name: "第218回国会（臨時会）",
-    slug: "218-rinji",
-    shugiin_url:
-      "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/menu.htm",
-    start_date: "2025-08-01",
-    end_date: "2025-08-05",
+    name: "令和6年 第4回 定例会",
+    slug: "r6-4-teireikai",
+    start_date: "2024-12-01",
+    end_date: "2024-12-20",
+    session_type: "regular",
   },
 ];
 
 // タグデータ
 export const tags: TagInsert[] = [
   {
-    label: "エネルギー・環境",
-    description: "エネルギー政策、環境保護、気候変動対策に関する法案",
+    label: "まちづくり・都市計画",
+    description: "都市計画、道路整備、再開発に関する議案",
     featured_priority: 1,
   },
   {
     label: "子育て・教育",
-    description: "子育て支援、教育政策、若者支援に関する法案",
+    description: "子育て支援、学校教育、保育に関する議案",
     featured_priority: 2,
   },
   {
-    label: "選挙・政治改革",
-    description: "選挙制度、政治改革、民主主義の強化に関する法案",
+    label: "福祉・医療",
+    description: "高齢者福祉、障害者支援、医療体制に関する議案",
     featured_priority: 3,
   },
 ];
 
 export const bills: BillInsert[] = [
   {
-    name: "ガソリン税暫定税率廃止法案",
-    originating_house: "HR",
-    status: "in_originating_house",
-    status_note: "衆議院で審議中",
-    published_at: "2025-08-01T09:00:00+09:00",
+    name: "調布市都市計画マスタープラン改定について",
+    status: "approved",
+    status_note: "本会議で可決",
+    published_at: "2025-03-15T09:00:00+09:00",
     publish_status: "published",
     is_featured: true,
+    bill_number: "第1号議案",
+    bill_type: "市長提出",
+    committee: "建設委員会",
+    submitter: "市長",
+    vote_result: "原案可決",
   },
   {
-    name: "こども家庭庁予算大幅増額法案",
-    originating_house: "HC",
-    status: "enacted",
-    status_note: "両院で可決、成立",
-    published_at: "2025-01-20T10:00:00+09:00",
+    name: "調布市子ども・子育て支援事業計画の変更について",
+    status: "in_committee",
+    status_note: "厚生委員会で審議中",
+    published_at: "2025-03-10T10:00:00+09:00",
     publish_status: "published",
     is_featured: true,
+    bill_number: "第2号議案",
+    bill_type: "市長提出",
+    committee: "厚生委員会",
+    submitter: "市長",
   },
   {
-    name: "18歳選挙権完全実施法案",
-    originating_house: "HR",
+    name: "調布市高齢者保健福祉計画の策定について",
+    status: "approved",
+    status_note: "全員賛成で可決",
+    published_at: "2024-12-15T09:00:00+09:00",
+    publish_status: "published",
+    is_featured: false,
+    bill_number: "第15号議案",
+    bill_type: "市長提出",
+    committee: "厚生委員会",
+    submitter: "市長",
+    vote_result: "原案可決",
+  },
+  {
+    name: "令和6年度調布市一般会計補正予算（第4号）",
+    status: "approved",
+    status_note: "本会議で可決",
+    published_at: "2024-12-10T09:00:00+09:00",
+    publish_status: "published",
+    is_featured: false,
+    bill_number: "第16号議案",
+    bill_type: "市長提出",
+    committee: "総務委員会",
+    submitter: "市長",
+    vote_result: "原案可決",
+  },
+  {
+    name: "調布市手数料条例の一部を改正する条例",
+    status: "approved",
+    status_note: "本会議で可決",
+    published_at: "2024-12-05T09:00:00+09:00",
+    publish_status: "published",
+    is_featured: false,
+    bill_number: "第17号議案",
+    bill_type: "市長提出",
+    committee: "総務委員会",
+    submitter: "市長",
+    vote_result: "原案可決",
+  },
+  {
+    name: "調布駅前広場整備事業の推進を求める陳情",
     status: "rejected",
-    status_note: "衆議院で否決",
-    published_at: "2025-02-01T09:00:00+09:00",
+    status_note: "不採択",
+    published_at: "2024-12-03T09:00:00+09:00",
     publish_status: "published",
     is_featured: false,
+    bill_number: "陳情第3号",
+    bill_type: "陳情",
+    committee: "建設委員会",
+    submitter: "市民団体",
+    vote_result: "不採択",
   },
   {
-    name: "学校給食無償化促進法案",
-    originating_house: "HC",
-    status: "enacted",
-    status_note: "両院で可決、4月から実施",
-    published_at: "2025-01-10T09:00:00+09:00",
+    name: "調布市学校給食費の無償化を求める請願",
+    status: "in_committee",
+    status_note: "厚生委員会で継続審査中",
+    published_at: "2025-03-05T09:00:00+09:00",
     publish_status: "published",
-    is_featured: false,
+    is_featured: true,
+    bill_number: "請願第1号",
+    bill_type: "請願",
+    committee: "厚生委員会",
+    submitter: "市民",
   },
-  // 第218回国会用の追加法案（デザイン確認用）- ループで生成
-  ...Array.from({ length: 4 }, (_, i) => ({
-    name: `学校給食無償化促進法案（第${i + 2}号）`,
-    originating_house: (i % 2 === 0 ? "HR" : "HC") as "HR" | "HC",
-    status: (i % 2 === 0 ? "enacted" : "in_originating_house") as
-      | "enacted"
-      | "in_originating_house",
-    status_note: i % 2 === 0 ? "両院で可決、成立" : "参議院で審議中",
-    published_at: `2025-08-0${i + 1}T09:00:00+09:00`,
-    publish_status: "published" as const,
-    is_featured: false,
-  })),
   {
-    name: "中学生・高校生向けプログラミング教育必修化法案",
-    originating_house: "HR",
-    status: "rejected",
-    status_note: "衆議院本会議で否決",
-    published_at: "2024-11-15T10:00:00+09:00",
+    name: "調布市公共施設マネジメント計画の改定について",
+    status: "submitted",
+    status_note: "提出済み",
+    published_at: "2025-03-01T09:00:00+09:00",
     publish_status: "published",
     is_featured: false,
+    bill_number: "第3号議案",
+    bill_type: "市長提出",
+    committee: "総務委員会",
+    submitter: "市長",
   },
 ];
 
 // 議案とタグの関連付け
-// billsの順番: [ガソリン税, こども家庭庁, 18歳選挙権, 学校給食, プログラミング教育]
-// tagsの順番: [エネルギー・環境, 子育て・教育, 選挙・政治改革]
 export function createBillsTags(
   insertedBills: { id: string; name: string }[],
   insertedTags: { id: string; label: string }[]
 ): Omit<BillsTagsInsert, "id" | "created_at">[] {
   const billTagMap: { [billName: string]: string[] } = {
-    "ガソリン税暫定税率廃止法案": ["エネルギー・環境"],
-    "こども家庭庁予算大幅増額法案": ["子育て・教育"],
-    "18歳選挙権完全実施法案": ["選挙・政治改革"],
-    "学校給食無償化促進法案": ["子育て・教育"],
-    // 第218回国会用の追加法案（デザイン確認用）
-    ...Object.fromEntries(
-      Array.from({ length: 4 }, (_, i) => [
-        `学校給食無償化促進法案（第${i + 2}号）`,
-        ["子育て・教育"],
-      ])
-    ),
-    "中学生・高校生向けプログラミング教育必修化法案": ["子育て・教育"],
+    "調布市都市計画マスタープラン改定について": ["まちづくり・都市計画"],
+    "調布市子ども・子育て支援事業計画の変更について": ["子育て・教育"],
+    "調布市高齢者保健福祉計画の策定について": ["福祉・医療"],
+    "調布駅前広場整備事業の推進を求める陳情": ["まちづくり・都市計画"],
+    "調布市学校給食費の無償化を求める請願": ["子育て・教育"],
+    "調布市公共施設マネジメント計画の改定について": ["まちづくり・都市計画"],
   };
 
   const billsTags: Omit<BillsTagsInsert, "id" | "created_at">[] = [];
@@ -146,10 +178,7 @@ export function createBillsTags(
     for (const tagLabel of tagLabels) {
       const tag = insertedTags.find((t) => t.label === tagLabel);
       if (tag) {
-        billsTags.push({
-          bill_id: bill.id,
-          tag_id: tag.id,
-        });
+        billsTags.push({ bill_id: bill.id, tag_id: tag.id });
       }
     }
   }
@@ -157,75 +186,18 @@ export function createBillsTags(
   return billsTags;
 }
 
-const miraiStancesData: Omit<MiraiStanceInsert, "bill_id">[] = [
-  {
-    // ガソリン税暫定税率廃止法案に対する見解
-    type: "for",
-    comment: `私たちは、家計の負担を軽くするこの法案に賛成します。
-
-特に車が必要な地方の人たちには大きなメリットがあります。ただし、環境問題や道路整備の予算についても同時に考える必要があります。
-
-電気自動車の普及促進など、環境に優しい対策もセットで進めるべきです。`,
-  },
-  {
-    // こども家庭庁予算大幅増額法案に対する見解
-    type: "for",
-    comment: `少子化対策は国の最重要課題の一つです。この法案による児童手当の増額と保育の無償化は、子育て世代の経済的負担を大幅に軽減します。
-
-特に第3子以降への手厚い支援は、出生率向上に効果的だと考えます。財源確保についても企業の子ども支援金など、社会全体で支える仕組みが評価できます。`,
-  },
-  {
-    // 18歳選挙権完全実施法案に対する見解
-    type: "for",
-    comment: `18歳選挙権が導入されても、若者の投票率が低いままでは意味がありません。
-
-この法案による主権者教育の充実と投票環境の改善は、民主主義の質を高める重要な取り組みです。デジタルネイティブ世代に合わせた情報提供の現代化も評価できます。`,
-  },
-  {
-    // 学校給食無償化促進法案に対する見解
-    type: "for",
-    comment: `学校給食の無償化は、子育て支援と教育の充実を同時に実現する重要な政策です。
-
-全ての子どもが質の高い食事を平等に受けられることは、健康格差の解消にもつながります。地産地消の推進により地域経済の活性化も期待できます。`,
-  },
-  // 第218回国会用の追加法案（デザイン確認用）- 同じ見解を4件追加
-  ...Array.from({ length: 4 }, () => ({
-    type: "for" as const,
-    comment: `学校給食の無償化は、子育て支援と教育の充実を同時に実現する重要な政策です。
-
-全ての子どもが質の高い食事を平等に受けられることは、健康格差の解消にもつながります。地産地消の推進により地域経済の活性化も期待できます。`,
-  })),
-  {
-    // プログラミング教育必修化法案に対する見解
-    type: "against",
-    comment: `デジタル人材の育成は重要ですが、準備不足での拙速な必修化には反対です。
-
-教員の養成、設備の整備、カリキュラムの検討など、十分な準備期間が必要です。段階的な導入を検討し、質の高いプログラミング教育を実現すべきです。`,
-  },
-];
-
-export function createMiraiStances(
-  insertedBills: { id: string; name: string }[]
-): MiraiStanceInsert[] {
-  return miraiStancesData.map((stance, index) => ({
-    ...stance,
-    bill_id: insertedBills[index]?.id || "",
-  }));
-}
-
-// インタビュー設定を作成（最初の法案用）
+// インタビュー設定を作成（最初の議案用）
 export function createInterviewConfig(
   insertedBills: { id: string; name: string }[]
 ): Omit<InterviewConfigInsert, "id" | "created_at" | "updated_at"> | null {
   const targetBill = insertedBills[0];
   if (!targetBill) return null;
-
   return {
     bill_id: targetBill.id,
     name: "デフォルト設定",
     status: "public",
     themes: ["賛否", "理由"],
-    knowledge_source: `この法案についてあなたの意見を聞かせてください。`,
+    knowledge_source: "この議案についてあなたの意見を聞かせてください。",
   };
 }
 
@@ -236,7 +208,7 @@ export function createInterviewQuestions(
   return [
     {
       interview_config_id: interviewConfigId,
-      question: "この法案に賛成ですか？反対ですか？",
+      question: "この議案に賛成ですか？反対ですか？",
       instruction: "ユーザーの立場を明確にしてください。",
       quick_replies: ["賛成", "反対", "どちらでもない"],
       question_order: 1,
@@ -251,193 +223,90 @@ export function createInterviewQuestions(
   ];
 }
 
-// インタビューセッションを作成（5パターン × 20回 = 100件）
+// インタビューセッションを作成
 export function createInterviewSessions(
   interviewConfigId: string
 ): Omit<InterviewSessionInsert, "id" | "created_at" | "updated_at">[] {
   const now = new Date();
-  const sessions: Omit<
-    InterviewSessionInsert,
-    "id" | "created_at" | "updated_at"
-  >[] = [];
-
-  // 20回ループして100件作成
+  const sessions: Omit<InterviewSessionInsert, "id" | "created_at" | "updated_at">[] = [];
   for (let i = 0; i < 20; i++) {
-    const baseOffset = i * 86400000 * 3; // 3日ずつずらす
-
-    // パターン1: 完了 + レポートあり（賛成）- 最初の5件は公開
-    sessions.push({
-      interview_config_id: interviewConfigId,
-      user_id: `00000000-0000-0000-0000-${String(i * 5 + 1).padStart(12, "0")}`,
-      started_at: new Date(now.getTime() - baseOffset - 3600000).toISOString(),
-      completed_at: new Date(
-        now.getTime() - baseOffset - 3000000
-      ).toISOString(),
-      is_public_by_user: i < 5, // 最初の5件は公開
-    });
-
-    // パターン2: 完了 + レポートあり（反対）- 最初の5件は公開
-    sessions.push({
-      interview_config_id: interviewConfigId,
-      user_id: `00000000-0000-0000-0000-${String(i * 5 + 2).padStart(12, "0")}`,
-      started_at: new Date(now.getTime() - baseOffset - 7200000).toISOString(),
-      completed_at: new Date(
-        now.getTime() - baseOffset - 6600000
-      ).toISOString(),
-      is_public_by_user: i < 5, // 最初の5件は公開
-    });
-
-    // パターン3: 完了 + レポートあり（中立）- 最初の5件は公開
-    sessions.push({
-      interview_config_id: interviewConfigId,
-      user_id: `00000000-0000-0000-0000-${String(i * 5 + 3).padStart(12, "0")}`,
-      started_at: new Date(now.getTime() - baseOffset - 10800000).toISOString(),
-      completed_at: new Date(
-        now.getTime() - baseOffset - 10200000
-      ).toISOString(),
-      is_public_by_user: i < 5, // 最初の5件は公開
-    });
-
-    // パターン4: 完了したけどレポート未作成
-    sessions.push({
-      interview_config_id: interviewConfigId,
-      user_id: `00000000-0000-0000-0000-${String(i * 5 + 4).padStart(12, "0")}`,
-      started_at: new Date(now.getTime() - baseOffset - 14400000).toISOString(),
-      completed_at: new Date(
-        now.getTime() - baseOffset - 13800000
-      ).toISOString(),
-      is_public_by_user: false,
-    });
-
-    // パターン5: 進行中（未完了、レポートなし）
-    sessions.push({
-      interview_config_id: interviewConfigId,
-      user_id: `00000000-0000-0000-0000-${String(i * 5 + 5).padStart(12, "0")}`,
-      started_at: new Date(now.getTime() - baseOffset - 1800000).toISOString(),
-      completed_at: null,
-      is_public_by_user: false,
-    });
+    const baseOffset = i * 86400000 * 3;
+    sessions.push(
+      { interview_config_id: interviewConfigId, user_id: `00000000-0000-0000-0000-${String(i * 5 + 1).padStart(12, "0")}`, started_at: new Date(now.getTime() - baseOffset - 3600000).toISOString(), completed_at: new Date(now.getTime() - baseOffset - 3000000).toISOString(), is_public_by_user: i < 5 },
+      { interview_config_id: interviewConfigId, user_id: `00000000-0000-0000-0000-${String(i * 5 + 2).padStart(12, "0")}`, started_at: new Date(now.getTime() - baseOffset - 7200000).toISOString(), completed_at: new Date(now.getTime() - baseOffset - 6600000).toISOString(), is_public_by_user: i < 5 },
+      { interview_config_id: interviewConfigId, user_id: `00000000-0000-0000-0000-${String(i * 5 + 3).padStart(12, "0")}`, started_at: new Date(now.getTime() - baseOffset - 10800000).toISOString(), completed_at: new Date(now.getTime() - baseOffset - 10200000).toISOString(), is_public_by_user: i < 5 },
+      { interview_config_id: interviewConfigId, user_id: `00000000-0000-0000-0000-${String(i * 5 + 4).padStart(12, "0")}`, started_at: new Date(now.getTime() - baseOffset - 14400000).toISOString(), completed_at: new Date(now.getTime() - baseOffset - 13800000).toISOString(), is_public_by_user: false },
+      { interview_config_id: interviewConfigId, user_id: `00000000-0000-0000-0000-${String(i * 5 + 5).padStart(12, "0")}`, started_at: new Date(now.getTime() - baseOffset - 1800000).toISOString(), completed_at: null, is_public_by_user: false },
+    );
   }
-
   return sessions;
 }
 
-// インタビューメッセージを作成（5パターンをループ）
+// インタビューメッセージを作成
 export function createInterviewMessages(
   sessionIds: string[]
 ): Omit<InterviewMessageInsert, "id" | "created_at">[] {
   const conversations = [
-    // パターン1: 賛成（完了 + レポートあり）
     [
-      { role: "assistant" as const, content: "この法案に賛成ですか？反対ですか？" },
+      { role: "assistant" as const, content: "この議案に賛成ですか？反対ですか？" },
       { role: "user" as const, content: "賛成です" },
       { role: "assistant" as const, content: "その理由を教えてください。" },
-      { role: "user" as const, content: "なぜなら賛成だからです。国民のためになると思います。" },
+      { role: "user" as const, content: "調布市のまちづくりにとって重要だと思います。" },
       { role: "assistant" as const, content: "ありがとうございました。ご意見を承りました。" },
     ],
-    // パターン2: 反対（完了 + レポートあり）
     [
-      { role: "assistant" as const, content: "この法案に賛成ですか？反対ですか？" },
+      { role: "assistant" as const, content: "この議案に賛成ですか？反対ですか？" },
       { role: "user" as const, content: "反対です" },
       { role: "assistant" as const, content: "その理由を教えてください。" },
-      { role: "user" as const, content: "財源が不明確だと思います。" },
+      { role: "user" as const, content: "住民への説明が不十分だと思います。" },
       { role: "assistant" as const, content: "ありがとうございました。ご意見を承りました。" },
     ],
-    // パターン3: どちらでもない（完了 + レポートあり）
     [
-      { role: "assistant" as const, content: "この法案に賛成ですか？反対ですか？" },
+      { role: "assistant" as const, content: "この議案に賛成ですか？反対ですか？" },
       { role: "user" as const, content: "どちらでもないです" },
       { role: "assistant" as const, content: "その理由を教えてください。" },
-      { role: "user" as const, content: "もっと情報が必要だと思います。" },
+      { role: "user" as const, content: "もっと詳しい情報が欲しいです。" },
       { role: "assistant" as const, content: "ありがとうございました。ご意見を承りました。" },
     ],
-    // パターン4: 完了したけどレポート未作成
     [
-      { role: "assistant" as const, content: "この法案に賛成ですか？反対ですか？" },
+      { role: "assistant" as const, content: "この議案に賛成ですか？反対ですか？" },
       { role: "user" as const, content: "賛成です" },
       { role: "assistant" as const, content: "その理由を教えてください。" },
-      { role: "user" as const, content: "良い法案だと思います。" },
+      { role: "user" as const, content: "良い議案だと思います。" },
       { role: "assistant" as const, content: "ありがとうございました。ご意見を承りました。" },
     ],
-    // パターン5: 進行中（途中で離脱）
     [
-      { role: "assistant" as const, content: "この法案に賛成ですか？反対ですか？" },
+      { role: "assistant" as const, content: "この議案に賛成ですか？反対ですか？" },
       { role: "user" as const, content: "うーん、ちょっと考えさせてください" },
     ],
   ];
-
   const messages: Omit<InterviewMessageInsert, "id" | "created_at">[] = [];
-
   sessionIds.forEach((sessionId, sessionIndex) => {
-    // 5パターンをループ
-    const patternIndex = sessionIndex % 5;
-    const conversation = conversations[patternIndex];
-    conversation.forEach((msg) => {
-      messages.push({
-        interview_session_id: sessionId,
-        role: msg.role,
-        content: msg.content,
-      });
-    });
+    const conversation = conversations[sessionIndex % 5];
+    conversation.forEach((msg) => { messages.push({ interview_session_id: sessionId, role: msg.role, content: msg.content }); });
   });
-
   return messages;
 }
 
-// インタビューレポートを作成（パターン1,2,3のみ = 5の倍数で0,1,2番目）
+// インタビューレポートを作成
 export function createInterviewReports(
   sessionIds: string[]
 ): Omit<InterviewReportInsert, "id" | "created_at" | "updated_at">[] {
-  const reportTemplates = [
-    {
-      stance: "for" as const,
-      summary: "この法案に賛成。国民のためになると考えている。",
-      role: "general_citizen" as const,
-      role_description: "法案の内容に賛同する市民",
-      opinions: [{ title: "賛成理由", content: "国民のためになる" }],
-    },
-    {
-      stance: "against" as const,
-      summary: "財源の不明確さを理由に反対。",
-      role: "work_related" as const,
-      role_description: "財政面を懸念する市民",
-      opinions: [{ title: "反対理由", content: "財源が不明確" }],
-    },
-    {
-      stance: "neutral" as const,
-      summary: "判断するにはより多くの情報が必要と考えている。",
-      role: "subject_expert" as const,
-      role_description: "慎重な判断を求める市民",
-      opinions: [{ title: "態度保留理由", content: "情報不足" }],
-    },
+  const templates = [
+    { stance: "for" as const, summary: "調布市のまちづくりにとって重要な議案として賛成。", role: "general_citizen" as const, role_description: "調布市在住の市民", opinions: [{ title: "賛成理由", content: "調布市のまちづくりにとって重要" }] },
+    { stance: "against" as const, summary: "住民への説明不足を理由に反対。", role: "work_related" as const, role_description: "地域の自治会役員", opinions: [{ title: "反対理由", content: "住民への説明が不十分" }] },
+    { stance: "neutral" as const, summary: "判断するにはより多くの情報が必要。", role: "subject_expert" as const, role_description: "都市計画に関心のある市民", opinions: [{ title: "態度保留理由", content: "情報不足" }] },
   ];
-
-  const reports: Omit<
-    InterviewReportInsert,
-    "id" | "created_at" | "updated_at"
-  >[] = [];
-
-  // パターン1,2,3（5の倍数で0,1,2番目）のみレポートを作成
-  // パターン4: 完了したけどレポート未作成
-  // パターン5: 進行中（レポートなし）
+  const reports: Omit<InterviewReportInsert, "id" | "created_at" | "updated_at">[] = [];
   sessionIds.forEach((sessionId, index) => {
-    const patternIndex = index % 5;
-    if (patternIndex < 3) {
-      reports.push({
-        interview_session_id: sessionId,
-        ...reportTemplates[patternIndex],
-      });
-    }
+    const p = index % 5;
+    if (p < 3) reports.push({ interview_session_id: sessionId, ...templates[p] });
   });
-
   return reports;
 }
 
-// デモ用の固定ID
 export const DEMO_SESSION_ID = "00000000-0000-0000-0000-000000000001";
 export const DEMO_REPORT_ID = "00000000-0000-0000-0000-000000000001";
-
-// 4種類のロールを確認するためのデモ用ID
 export const DEMO_SESSION_ID_WORK = "00000000-0000-0000-0000-000000000002";
 export const DEMO_SESSION_ID_DAILY = "00000000-0000-0000-0000-000000000003";
 export const DEMO_SESSION_ID_CITIZEN = "00000000-0000-0000-0000-000000000004";
@@ -445,247 +314,58 @@ export const DEMO_REPORT_ID_WORK = "00000000-0000-0000-0000-000000000002";
 export const DEMO_REPORT_ID_DAILY = "00000000-0000-0000-0000-000000000003";
 export const DEMO_REPORT_ID_CITIZEN = "00000000-0000-0000-0000-000000000004";
 
-// デモ用のインタビューセッション（公開、固定ID）
-export function createDemoSession(
-  interviewConfigId: string
-): InterviewSessionInsert {
+export function createDemoSession(interviewConfigId: string): InterviewSessionInsert {
   const now = new Date();
-  return {
-    id: DEMO_SESSION_ID,
-    interview_config_id: interviewConfigId,
-    user_id: "00000000-0000-0000-0000-000000000000",
-    started_at: new Date(now.getTime() - 3600000).toISOString(),
-    completed_at: new Date(now.getTime() - 3000000).toISOString(),
-    is_public_by_user: true,
-  };
+  return { id: DEMO_SESSION_ID, interview_config_id: interviewConfigId, user_id: "00000000-0000-0000-0000-000000000000", started_at: new Date(now.getTime() - 3600000).toISOString(), completed_at: new Date(now.getTime() - 3000000).toISOString(), is_public_by_user: true };
 }
 
-// デモ用のインタビューメッセージ
-export function createDemoMessages(): Omit<
-  InterviewMessageInsert,
-  "id" | "created_at"
->[] {
+export function createDemoMessages(): Omit<InterviewMessageInsert, "id" | "created_at">[] {
   return [
-    {
-      interview_session_id: DEMO_SESSION_ID,
-      role: "assistant",
-      content:
-        "こんにちは！本日はインタビューにご協力いただきありがとうございます。\n\nチームみらいは今後1年で達成することをまとめた「1年プラン」を策定しようとしています。今後のチームみらいに期待する内容や、アイデア、意見について率直なご意見をお聞かせください。今後、チームみらいはどのようなことを達成してゆくと良いと思いますか？",
-    },
-    {
-      interview_session_id: DEMO_SESSION_ID,
-      role: "user",
-      content: "国会や省庁デジタル化や、ムダの削減を達成して欲しい",
-    },
-    {
-      interview_session_id: DEMO_SESSION_ID,
-      role: "assistant",
-      content:
-        "なるほど。省庁のレスポンス速度の向上と、官僚の長時間労働の削減を通じて、より優秀な人材が官僚志望になる好循環を期待されているということですね。とても重要な指摘だと思います。\n\nそうした官僚の働き方改革や人材確保という視点から見たとき、チームみらいの100日プランで実現した「みらい議会」や「みらいまるみえ政治資金」といった取り組みは、今のあなたの期待にどの程度応えていると評価されますか？",
-    },
-    {
-      interview_session_id: DEMO_SESSION_ID,
-      role: "user",
-      content:
-        "省庁のレスポンスの速さや、官僚の長時間労働が削減され、よりよい人材が官僚になっていく事を期待しています。",
-    },
-    {
-      interview_session_id: DEMO_SESSION_ID,
-      role: "assistant",
-      content: "ありがとうございました。ご意見を承りました。",
-    },
+    { interview_session_id: DEMO_SESSION_ID, role: "assistant", content: "こんにちは！本日はインタビューにご協力いただきありがとうございます。\n\n調布市都市計画マスタープランの改定について、市民の皆さんのご意見をお聞きしています。この議案についてどう思われますか？" },
+    { interview_session_id: DEMO_SESSION_ID, role: "user", content: "調布駅周辺の再開発と住環境の保全のバランスが大事だと思います。" },
+    { interview_session_id: DEMO_SESSION_ID, role: "assistant", content: "なるほど、再開発と住環境の保全のバランスを重視されているのですね。具体的にはどのような点が気になりますか？" },
+    { interview_session_id: DEMO_SESSION_ID, role: "user", content: "高層マンションが増えると日照権や景観が心配です。でも駅前は便利になってほしいとも思います。" },
+    { interview_session_id: DEMO_SESSION_ID, role: "assistant", content: "ありがとうございました。ご意見を承りました。" },
   ];
 }
 
-// デモ用のインタビューレポート（固定ID）
 export function createDemoReport(): InterviewReportInsert {
-  return {
-    id: DEMO_REPORT_ID,
-    interview_session_id: DEMO_SESSION_ID,
-    stance: "neutral",
-    summary: "期待と懸念両方がある",
-    role: "subject_expert",
-    role_description:
-      "中国航路担当のフォワーダー実務者\n業界経験20年\n船荷証券（B/L）手続きに日常的に関与",
-    opinions: [
-      {
-        title: "国会や省庁デジタル化や、ムダの削減を達成して欲しい",
-        content:
-          "省庁のレスポンスの速さや、官僚の長時間労働が削減され、よりよい人材が官僚になっていく事を期待している。",
-      },
-    ],
-  };
+  return { id: DEMO_REPORT_ID, interview_session_id: DEMO_SESSION_ID, stance: "neutral", summary: "再開発と住環境保全のバランスを重視", role: "general_citizen", role_description: "調布市在住の市民\n調布駅周辺に居住\n再開発の影響を受ける立場", opinions: [{ title: "再開発と住環境のバランス", content: "高層マンション建設による日照権や景観への影響を懸念しつつ、駅前の利便性向上も期待している。" }] };
 }
 
-// 追加のデモ用セッション（3種類のロール確認用）
-export function createAdditionalDemoSessions(
-  interviewConfigId: string
-): InterviewSessionInsert[] {
+export function createAdditionalDemoSessions(interviewConfigId: string): InterviewSessionInsert[] {
   const now = new Date();
   return [
-    {
-      id: DEMO_SESSION_ID_WORK,
-      interview_config_id: interviewConfigId,
-      user_id: "00000000-0000-0000-0000-000000000010",
-      started_at: new Date(now.getTime() - 7200000).toISOString(),
-      completed_at: new Date(now.getTime() - 6600000).toISOString(),
-      is_public_by_user: true,
-    },
-    {
-      id: DEMO_SESSION_ID_DAILY,
-      interview_config_id: interviewConfigId,
-      user_id: "00000000-0000-0000-0000-000000000011",
-      started_at: new Date(now.getTime() - 10800000).toISOString(),
-      completed_at: new Date(now.getTime() - 10200000).toISOString(),
-      is_public_by_user: true,
-    },
-    {
-      id: DEMO_SESSION_ID_CITIZEN,
-      interview_config_id: interviewConfigId,
-      user_id: "00000000-0000-0000-0000-000000000012",
-      started_at: new Date(now.getTime() - 14400000).toISOString(),
-      completed_at: new Date(now.getTime() - 13800000).toISOString(),
-      is_public_by_user: true,
-    },
+    { id: DEMO_SESSION_ID_WORK, interview_config_id: interviewConfigId, user_id: "00000000-0000-0000-0000-000000000010", started_at: new Date(now.getTime() - 7200000).toISOString(), completed_at: new Date(now.getTime() - 6600000).toISOString(), is_public_by_user: true },
+    { id: DEMO_SESSION_ID_DAILY, interview_config_id: interviewConfigId, user_id: "00000000-0000-0000-0000-000000000011", started_at: new Date(now.getTime() - 10800000).toISOString(), completed_at: new Date(now.getTime() - 10200000).toISOString(), is_public_by_user: true },
+    { id: DEMO_SESSION_ID_CITIZEN, interview_config_id: interviewConfigId, user_id: "00000000-0000-0000-0000-000000000012", started_at: new Date(now.getTime() - 14400000).toISOString(), completed_at: new Date(now.getTime() - 10200000).toISOString(), is_public_by_user: true },
   ];
 }
 
-// 追加のデモ用メッセージ（3種類のロール確認用）
-export function createAdditionalDemoMessages(): Omit<
-  InterviewMessageInsert,
-  "id" | "created_at"
->[] {
+export function createAdditionalDemoMessages(): Omit<InterviewMessageInsert, "id" | "created_at">[] {
   return [
-    // work_related セッション用
-    {
-      interview_session_id: DEMO_SESSION_ID_WORK,
-      role: "assistant",
-      content: "こんにちは！本日はインタビューにご協力いただきありがとうございます。",
-    },
-    {
-      interview_session_id: DEMO_SESSION_ID_WORK,
-      role: "user",
-      content: "ガソリン価格の高騰で物流コストが上がっています。この法案には賛成です。",
-    },
-    {
-      interview_session_id: DEMO_SESSION_ID_WORK,
-      role: "assistant",
-      content: "物流業界で働かれている立場からのご意見ですね。具体的にどのような影響がありますか？",
-    },
-    {
-      interview_session_id: DEMO_SESSION_ID_WORK,
-      role: "user",
-      content: "運送会社を経営していますが、燃料費が経営を圧迫しています。暫定税率廃止で少しでも負担が減れば助かります。",
-    },
-    {
-      interview_session_id: DEMO_SESSION_ID_WORK,
-      role: "assistant",
-      content: "ありがとうございました。ご意見を承りました。",
-    },
-    // daily_life_affected セッション用
-    {
-      interview_session_id: DEMO_SESSION_ID_DAILY,
-      role: "assistant",
-      content: "こんにちは！本日はインタビューにご協力いただきありがとうございます。",
-    },
-    {
-      interview_session_id: DEMO_SESSION_ID_DAILY,
-      role: "user",
-      content: "地方在住で車が生活必需品なので、ガソリン代が下がるのは嬉しいです。",
-    },
-    {
-      interview_session_id: DEMO_SESSION_ID_DAILY,
-      role: "assistant",
-      content: "生活への影響が大きいとのことですね。どのような場面で車を使われますか？",
-    },
-    {
-      interview_session_id: DEMO_SESSION_ID_DAILY,
-      role: "user",
-      content: "通勤や買い物、子供の送り迎えなど、毎日使っています。公共交通機関がほとんどない地域なので。",
-    },
-    {
-      interview_session_id: DEMO_SESSION_ID_DAILY,
-      role: "assistant",
-      content: "ありがとうございました。ご意見を承りました。",
-    },
-    // general_citizen セッション用
-    {
-      interview_session_id: DEMO_SESSION_ID_CITIZEN,
-      role: "assistant",
-      content: "こんにちは！本日はインタビューにご協力いただきありがとうございます。",
-    },
-    {
-      interview_session_id: DEMO_SESSION_ID_CITIZEN,
-      role: "user",
-      content: "環境問題も気になりますが、今の物価高を考えると減税は必要だと思います。",
-    },
-    {
-      interview_session_id: DEMO_SESSION_ID_CITIZEN,
-      role: "assistant",
-      content: "環境と経済のバランスを考えていらっしゃるのですね。どのような点が気になりますか？",
-    },
-    {
-      interview_session_id: DEMO_SESSION_ID_CITIZEN,
-      role: "user",
-      content: "ガソリン車から電気自動車への移行も進めつつ、当面の生活支援として減税があってもいいと思います。",
-    },
-    {
-      interview_session_id: DEMO_SESSION_ID_CITIZEN,
-      role: "assistant",
-      content: "ありがとうございました。ご意見を承りました。",
-    },
+    { interview_session_id: DEMO_SESSION_ID_WORK, role: "assistant", content: "こんにちは！本日はインタビューにご協力いただきありがとうございます。" },
+    { interview_session_id: DEMO_SESSION_ID_WORK, role: "user", content: "駅前の商店街で店を経営しています。再開発で人の流れが変わると不安です。" },
+    { interview_session_id: DEMO_SESSION_ID_WORK, role: "assistant", content: "商店街で経営されている立場からのご意見ですね。具体的にどのような影響がありますか？" },
+    { interview_session_id: DEMO_SESSION_ID_WORK, role: "user", content: "工事期間中の客足の減少と、完成後の大型商業施設との競合が心配です。" },
+    { interview_session_id: DEMO_SESSION_ID_WORK, role: "assistant", content: "ありがとうございました。ご意見を承りました。" },
+    { interview_session_id: DEMO_SESSION_ID_DAILY, role: "assistant", content: "こんにちは！本日はインタビューにご協力いただきありがとうございます。" },
+    { interview_session_id: DEMO_SESSION_ID_DAILY, role: "user", content: "子育て世帯です。公園や子育て施設が充実すると嬉しいです。" },
+    { interview_session_id: DEMO_SESSION_ID_DAILY, role: "assistant", content: "子育て環境の整備を期待されているのですね。" },
+    { interview_session_id: DEMO_SESSION_ID_DAILY, role: "user", content: "はい、駅の近くに子ども向けの遊び場があると助かります。" },
+    { interview_session_id: DEMO_SESSION_ID_DAILY, role: "assistant", content: "ありがとうございました。ご意見を承りました。" },
+    { interview_session_id: DEMO_SESSION_ID_CITIZEN, role: "assistant", content: "こんにちは！本日はインタビューにご協力いただきありがとうございます。" },
+    { interview_session_id: DEMO_SESSION_ID_CITIZEN, role: "user", content: "防災の観点から、建物の耐震化や避難路の確保が重要だと思います。" },
+    { interview_session_id: DEMO_SESSION_ID_CITIZEN, role: "assistant", content: "防災の観点からのご指摘ですね。具体的にはどのような対策が必要だと思いますか？" },
+    { interview_session_id: DEMO_SESSION_ID_CITIZEN, role: "user", content: "古い建物の建て替えと、広い避難場所の確保を計画に入れてほしいです。" },
+    { interview_session_id: DEMO_SESSION_ID_CITIZEN, role: "assistant", content: "ありがとうございました。ご意見を承りました。" },
   ];
 }
 
-// 追加のデモ用レポート（3種類のロール確認用）
 export function createAdditionalDemoReports(): InterviewReportInsert[] {
   return [
-    {
-      id: DEMO_REPORT_ID_WORK,
-      interview_session_id: DEMO_SESSION_ID_WORK,
-      stance: "for",
-      summary: "物流コスト削減のため賛成",
-      role: "work_related",
-      role_description:
-        "運送会社経営者\n従業員50名規模\n燃料費高騰の影響を直接受けている",
-      opinions: [
-        {
-          title: "燃料費が経営を圧迫している",
-          content:
-            "運送会社を経営しているが、燃料費が経営を圧迫している。暫定税率廃止で少しでも負担が減れば助かる。",
-        },
-      ],
-    },
-    {
-      id: DEMO_REPORT_ID_DAILY,
-      interview_session_id: DEMO_SESSION_ID_DAILY,
-      stance: "for",
-      summary: "地方在住者として生活必需品のガソリン代軽減を期待",
-      role: "daily_life_affected",
-      role_description:
-        "地方在住の主婦\n車が唯一の移動手段\n子育て中で送り迎えに車を使用",
-      opinions: [
-        {
-          title: "車が生活必需品",
-          content:
-            "通勤や買い物、子供の送り迎えなど毎日車を使っている。公共交通機関がほとんどない地域なのでガソリン代が下がると助かる。",
-        },
-      ],
-    },
-    {
-      id: DEMO_REPORT_ID_CITIZEN,
-      interview_session_id: DEMO_SESSION_ID_CITIZEN,
-      stance: "neutral",
-      summary: "環境と経済のバランスを考慮して判断",
-      role: "general_citizen",
-      role_description: "会社員\n環境問題に関心あり\n電気自動車への乗り換えを検討中",
-      opinions: [
-        {
-          title: "環境と経済のバランス",
-          content:
-            "ガソリン車から電気自動車への移行も進めつつ、当面の生活支援として減税があってもいいと考える。",
-        },
-      ],
-    },
+    { id: DEMO_REPORT_ID_WORK, interview_session_id: DEMO_SESSION_ID_WORK, stance: "against", summary: "商店街経営者として再開発の影響を懸念", role: "work_related", role_description: "調布駅前商店街の店舗経営者\n経営歴15年\n再開発の直接的影響を受ける立場", opinions: [{ title: "工事期間中の客足減少と競合への懸念", content: "工事期間中の客足の減少と、完成後の大型商業施設との競合が心配。" }] },
+    { id: DEMO_REPORT_ID_DAILY, interview_session_id: DEMO_SESSION_ID_DAILY, stance: "for", summary: "子育て環境の充実を期待して賛成", role: "daily_life_affected", role_description: "子育て世帯\n調布市在住5年\n駅周辺を日常的に利用", opinions: [{ title: "子育て施設の充実を期待", content: "公園や子ども向けの遊び場が駅近くにできると子育て世帯にとって助かる。" }] },
+    { id: DEMO_REPORT_ID_CITIZEN, interview_session_id: DEMO_SESSION_ID_CITIZEN, stance: "for", summary: "防災の観点から再開発を支持", role: "general_citizen", role_description: "調布市在住の会社員\n防災に関心あり\n地域防災会議のメンバー", opinions: [{ title: "防災対策の強化", content: "古い建物の建て替えと広い避難場所の確保を計画に含めるべき。" }] },
   ];
 }

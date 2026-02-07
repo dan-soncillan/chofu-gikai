@@ -1,4 +1,4 @@
-import type { Database } from "@mirai-gikai/supabase";
+import type { Database } from "@chofu-gikai/supabase";
 
 // Database types
 export type Bill = Database["public"]["Tables"]["bills"]["Row"];
@@ -11,12 +11,17 @@ export type BillContentInsert =
 export type BillContentUpdate =
   Database["public"]["Tables"]["bill_contents"]["Update"];
 
-export type MiraiStance = Database["public"]["Tables"]["mirai_stances"]["Row"];
-
 // Enums
-export type HouseEnum = Database["public"]["Enums"]["house_enum"];
 export type BillStatusEnum = Database["public"]["Enums"]["bill_status_enum"];
-export type StanceTypeEnum = Database["public"]["Enums"]["stance_type_enum"];
+
+// 投票結果型（地方議会向け）
+export type VoteResult = {
+  result: "passed" | "rejected";
+  votes_for?: number;
+  votes_against?: number;
+  date?: string;
+  note?: string;
+};
 
 // 公開ステータス型（議案の公開/非公開を管理）
 export type BillPublishStatus = "draft" | "published" | "coming_soon";
@@ -26,13 +31,7 @@ export type ComingSoonBill = {
   id: string;
   name: string; // 正式名称
   title: string | null; // わかりやすいタイトル（bill_contentsから）
-  originating_house: HouseEnum;
-  shugiin_url: string | null;
-};
-
-// Combined types for UI
-export type BillWithStance = Bill & {
-  mirai_stance?: MiraiStance;
+  source_url: string | null;
 };
 
 export type BillTag = {
@@ -46,9 +45,9 @@ export type FeaturedTag = {
   priority: number;
 };
 
-export type BillWithContent = Bill & {
+export type BillWithContent = Omit<Bill, "vote_result"> & {
   bill_content?: BillContent;
-  mirai_stance?: MiraiStance;
+  vote_result?: VoteResult | string | null;
   tags: BillTag[];
   featured_tag?: FeaturedTag;
 };
@@ -59,48 +58,24 @@ export type BillsByTag = {
   bills: BillWithContent[];
 };
 
-// House display mapping
-export const HOUSE_LABELS: Record<HouseEnum, string> = {
-  HR: "衆議院",
-  HC: "参議院",
-};
-
 // ステータスを日本語ラベルに変換する関数
-export function getBillStatusLabel(
-  status: BillStatusEnum,
-  originatingHouse?: HouseEnum | null
-): string {
+export function getBillStatusLabel(status: BillStatusEnum): string {
   switch (status) {
     case "preparing":
       return "準備中";
-    case "introduced":
+    case "submitted":
       return "提出済み";
-    case "in_originating_house":
-      if (originatingHouse) {
-        return `${HOUSE_LABELS[originatingHouse]}審議中`;
-      }
-      return "審議中"; // フォールバック
-    case "in_receiving_house":
-      if (originatingHouse) {
-        const receivingHouse = originatingHouse === "HR" ? "HC" : "HR";
-        return `${HOUSE_LABELS[receivingHouse]}審議中`;
-      }
-      return "審議中"; // フォールバック
-    case "enacted":
-      return "成立";
+    case "in_committee":
+      return "委員会審議中";
+    case "in_plenary":
+      return "本会議審議中";
+    case "approved":
+      return "可決";
     case "rejected":
       return "否決";
+    case "withdrawn":
+      return "撤回";
     default:
-      return status; // 未知のステータスはそのまま返す
+      return status;
   }
 }
-
-export const STANCE_LABELS: Record<StanceTypeEnum, string> = {
-  for: "賛成",
-  against: "反対",
-  neutral: "中立",
-  conditional_for: "条件付き賛成",
-  conditional_against: "条件付き反対",
-  considering: "検討中",
-  continued_deliberation: "継続審査中",
-};

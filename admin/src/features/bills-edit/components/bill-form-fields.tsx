@@ -19,41 +19,44 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import {
-  type BillStatus,
-  HOUSE_LABELS,
-  type OriginatingHouse,
-} from "@/features/bills/types";
-import type { DietSession } from "@/features/diet-sessions/types";
+import type { BillStatus } from "@/features/bills/types";
+import type { CouncilSession } from "@/features/council-sessions/types";
 import type { BillCreateInput } from "../types";
 import { ThumbnailUpload } from "./thumbnail-upload";
 
 const BILL_STATUS_OPTIONS: Array<{ value: BillStatus; label: string }> = [
   { value: "preparing", label: "準備中" },
-  { value: "introduced", label: "提出済み" },
-  { value: "in_originating_house", label: "審議中（提出院）" },
-  { value: "in_receiving_house", label: "審議中（送付院）" },
-  { value: "enacted", label: "成立" },
+  { value: "submitted", label: "提出済み" },
+  { value: "in_committee", label: "委員会審査中" },
+  { value: "in_plenary", label: "本会議審議中" },
+  { value: "approved", label: "可決" },
   { value: "rejected", label: "否決" },
+  { value: "withdrawn", label: "撤回" },
 ];
 
-const ORIGINATING_HOUSE_OPTIONS = Object.entries(HOUSE_LABELS).map(
-  ([value, label]) => ({
-    value: value as OriginatingHouse,
-    label,
-  })
-);
+const BILL_CATEGORY_OPTIONS = [
+  "議案",
+  "条例案",
+  "予算案",
+  "決算",
+  "意見書",
+  "決議",
+  "請願",
+  "陳情",
+  "報告",
+  "その他",
+];
 
 interface BillFormFieldsProps {
   control: Control<BillCreateInput>;
   billId?: string;
-  dietSessions: DietSession[];
+  councilSessions: CouncilSession[];
 }
 
 export function BillFormFields({
   control,
   billId,
-  dietSessions,
+  councilSessions,
 }: BillFormFieldsProps) {
   return (
     <>
@@ -73,6 +76,56 @@ export function BillFormFields({
           </FormItem>
         )}
       />
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <FormField
+          control={control}
+          name="bill_number"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>議案番号</FormLabel>
+              <FormControl>
+                <Input
+                  {...field}
+                  value={field.value || ""}
+                  placeholder="例: 議案第1号"
+                />
+              </FormControl>
+              <FormDescription>議案の番号を入力してください</FormDescription>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={control}
+          name="bill_type"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>種別</FormLabel>
+              <Select
+                onValueChange={field.onChange}
+                value={field.value ?? undefined}
+              >
+                <FormControl>
+                  <SelectTrigger>
+                    <SelectValue placeholder="種別を選択" />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                  {BILL_CATEGORY_OPTIONS.map((category) => (
+                    <SelectItem key={category} value={category}>
+                      {category}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <FormDescription>議案の種別を選択してください</FormDescription>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+      </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <FormField
@@ -105,27 +158,56 @@ export function BillFormFields({
 
         <FormField
           control={control}
-          name="originating_house"
+          name="committee"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>提出院 *</FormLabel>
-              <Select onValueChange={field.onChange} defaultValue={field.value}>
-                <FormControl>
-                  <SelectTrigger>
-                    <SelectValue placeholder="提出院を選択" />
-                  </SelectTrigger>
-                </FormControl>
-                <SelectContent>
-                  {ORIGINATING_HOUSE_OPTIONS.map((option) => (
-                    <SelectItem key={option.value} value={option.value}>
-                      {option.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <FormLabel>付託委員会</FormLabel>
+              <FormControl>
+                <Input
+                  {...field}
+                  value={field.value || ""}
+                  placeholder="例: 総務委員会"
+                />
+              </FormControl>
               <FormDescription>
-                議案を提出した議院を選択してください
+                議案が付託された委員会を入力してください
               </FormDescription>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <FormField
+          control={control}
+          name="vote_date"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>議決日</FormLabel>
+              <FormControl>
+                <Input type="date" {...field} value={field.value || ""} />
+              </FormControl>
+              <FormDescription>議決が行われた日付</FormDescription>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={control}
+          name="vote_result"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>議決結果</FormLabel>
+              <FormControl>
+                <Input
+                  {...field}
+                  value={field.value || ""}
+                  placeholder="例: 全会一致で可決"
+                />
+              </FormControl>
+              <FormDescription>議決の結果を入力してください</FormDescription>
               <FormMessage />
             </FormItem>
           )}
@@ -215,19 +297,19 @@ export function BillFormFields({
 
       <FormField
         control={control}
-        name="shugiin_url"
+        name="source_url"
         render={({ field }) => (
           <FormItem>
-            <FormLabel>衆議院URL</FormLabel>
+            <FormLabel>原典URL</FormLabel>
             <FormControl>
               <Input
                 {...field}
                 value={field.value || ""}
-                placeholder="https://www.shugiin.go.jp/..."
+                placeholder="https://www.city.chofu.tokyo.jp/..."
               />
             </FormControl>
             <FormDescription>
-              衆議院の議案ページURLを入力してください（「これから掲載される法案」表示時に外部リンクとして使用）
+              調布市議会の議案ページURLを入力してください
             </FormDescription>
             <FormMessage />
           </FormItem>
@@ -236,21 +318,21 @@ export function BillFormFields({
 
       <FormField
         control={control}
-        name="diet_session_id"
+        name="council_session_id"
         render={({ field }) => (
           <FormItem>
-            <FormLabel>国会会期</FormLabel>
+            <FormLabel>議会会期</FormLabel>
             <Select
               onValueChange={field.onChange}
               value={field.value ?? undefined}
             >
               <FormControl>
                 <SelectTrigger>
-                  <SelectValue placeholder="国会会期を選択" />
+                  <SelectValue placeholder="議会会期を選択" />
                 </SelectTrigger>
               </FormControl>
               <SelectContent>
-                {dietSessions.map((session) => (
+                {councilSessions.map((session) => (
                   <SelectItem key={session.id} value={session.id}>
                     {session.name}（{session.start_date}〜{session.end_date}）
                   </SelectItem>
@@ -258,7 +340,7 @@ export function BillFormFields({
               </SelectContent>
             </Select>
             <FormDescription>
-              議案が提出された国会会期を選択してください
+              議案が提出された議会会期を選択してください
             </FormDescription>
             <FormMessage />
           </FormItem>

@@ -5,7 +5,7 @@ import { getInterviewConfig } from "@/features/interview-config/server/loaders/g
 import { BillDetailClient } from "../../../client/components/bill-detail/bill-detail-client";
 import { BillDisclaimer } from "../../../client/components/bill-detail/bill-disclaimer";
 import { BillStatusProgress } from "../../../client/components/bill-detail/bill-status-progress";
-import { MiraiStanceCard } from "../../../client/components/bill-detail/mirai-stance-card";
+import { VoteResultCard } from "../../../client/components/bill-detail/vote-result-card";
 import type { BillWithContent } from "../../../shared/types";
 import { BillShareButtons } from "../share/bill-share-buttons";
 import { BillContent } from "./bill-content";
@@ -20,17 +20,11 @@ export async function BillDetailLayout({
   bill,
   currentDifficulty,
 }: BillDetailLayoutProps) {
-  const showMiraiStance = bill.status === "preparing" || bill.mirai_stance;
+  const showVoteResult = bill.status === "preparing" || bill.vote_result;
   const interviewConfig = await getInterviewConfig(bill.id);
 
   return (
     <div className="container mx-auto pb-8 max-w-4xl">
-      {/*
-        テキスト選択機能とチャット連携の実装パターン:
-        - BillContentはServer Componentのまま保持（SSRによる高速な初期レンダリング）
-        - BillDetailClientでクライアントサイド機能（テキスト選択、チャット連携）を提供
-        - このパターンによりSSRを保持しつつインタラクティブ機能を実装
-      */}
       <BillDetailClient bill={bill} currentDifficulty={currentDifficulty}>
         <BillDetailHeader bill={bill} />
         <Container>
@@ -38,7 +32,6 @@ export async function BillDetailLayout({
           <div className="my-8">
             <BillStatusProgress
               status={bill.status}
-              originatingHouse={bill.originating_house}
               statusNote={bill.status_note}
             />
           </div>
@@ -54,10 +47,14 @@ export async function BillDetailLayout({
             <InterviewLandingSection billId={bill.id} />
           </div>
         )}
-        {showMiraiStance && (
+        {showVoteResult && (
           <div className="my-8">
-            <MiraiStanceCard
-              stance={bill.mirai_stance}
+            <VoteResultCard
+              voteResult={
+                typeof bill.vote_result === "object"
+                  ? (bill.vote_result ?? undefined)
+                  : undefined
+              }
               billStatus={bill.status}
             />
           </div>

@@ -23,22 +23,22 @@ const lexendGiga = Lexend_Giga({
   weight: ["400", "500", "700", "800", "900"],
 });
 
-const siteTitle = "みらい議会｜チームみらい";
+const siteTitle = "調布市議会ウォッチ";
 const siteDescription =
-  "国会で今どんな法案が検討されているか、わかりやすく伝えるプラットフォーム";
-const siteName = "みらい議会";
+  "調布市議会で今どんな議案が審議されているか、わかりやすく伝えるプラットフォーム";
+const siteName = "調布市議会ウォッチ";
 const ogImage = {
   url: "/ogp.jpg",
   width: 1200,
   height: 630,
-  alt: "みらい議会のOGPイメージ",
+  alt: "調布市議会ウォッチのOGPイメージ",
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(env.webUrl),
   title: siteTitle,
   description: siteDescription,
-  keywords: [siteName, "議案", "政治", "日本", "政策", "解説", "チームみらい"],
+  keywords: [siteName, "議案", "調布市", "地方議会", "市政", "議会ウォッチ"],
   icons: {
     icon: "/icons/pwa/icon_android_192.png",
     apple: "/icons/pwa/icon_ios.png",

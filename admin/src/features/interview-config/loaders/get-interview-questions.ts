@@ -1,4 +1,4 @@
-import { createAdminClient } from "@mirai-gikai/supabase";
+import { createAdminClient } from "@chofu-gikai/supabase";
 import type { InterviewQuestion } from "../types";
 
 export async function getInterviewQuestions(

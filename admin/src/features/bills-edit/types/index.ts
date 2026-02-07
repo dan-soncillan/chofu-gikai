@@ -1,4 +1,4 @@
-import type { Database } from "@mirai-gikai/supabase";
+import type { Database } from "@chofu-gikai/supabase";
 import { z } from "zod";
 
 // 既存の型を再利用
@@ -17,21 +17,35 @@ const billBaseSchema = z.object({
     .max(200, "議案名は200文字以内で入力してください"),
   status: z.enum([
     "preparing",
-    "introduced",
-    "in_originating_house",
-    "in_receiving_house",
-    "enacted",
+    "submitted",
+    "in_committee",
+    "in_plenary",
+    "approved",
     "rejected",
+    "withdrawn",
   ]),
-  originating_house: z.enum(["HR", "HC"]),
-  status_note: z
+  bill_number: z
     .string()
-    .max(500, "ステータス備考は500文字以内で入力してください")
-    .nullable(),
-  published_at: z.string().optional(),
-  thumbnail_url: z.string().nullable().optional(),
-  share_thumbnail_url: z.string().nullable().optional(),
-  shugiin_url: z
+    .max(50, "議案番号は50文字以内で入力してください")
+    .nullable()
+    .optional(),
+  bill_type: z
+    .string()
+    .max(100, "種別は100文字以内で入力してください")
+    .nullable()
+    .optional(),
+  committee: z
+    .string()
+    .max(100, "付託委員会は100文字以内で入力してください")
+    .nullable()
+    .optional(),
+  vote_date: z.string().nullable().optional(),
+  vote_result: z
+    .string()
+    .max(100, "議決結果は100文字以内で入力してください")
+    .nullable()
+    .optional(),
+  source_url: z
     .string()
     .transform((val) => (val === "" ? null : val))
     .nullable()
@@ -39,8 +53,15 @@ const billBaseSchema = z.object({
       message: "有効なURLを入力してください",
     })
     .optional(),
+  status_note: z
+    .string()
+    .max(500, "ステータス備考は500文字以内で入力してください")
+    .nullable(),
+  published_at: z.string().optional(),
+  thumbnail_url: z.string().nullable().optional(),
+  share_thumbnail_url: z.string().nullable().optional(),
   is_featured: z.boolean(),
-  diet_session_id: z.string().uuid().nullable().optional(),
+  council_session_id: z.string().uuid().nullable().optional(),
 });
 
 // 更新用スキーマ（既存）

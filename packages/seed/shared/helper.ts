@@ -1,5 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
-import type { Database } from "@mirai-gikai/supabase";
+import type { Database } from "@chofu-gikai/supabase";
 
 export type AdminClient = ReturnType<typeof createAdminClient>;
 
@@ -16,13 +16,15 @@ const TABLES_TO_CLEAR = [
   "interview_sessions",
   "interview_questions",
   "interview_configs",
-  "mirai_stances",
+  "council_vote_results",
+  "scraped_items",
+  "scrape_logs",
   "chats",
   "bill_contents",
   "bills_tags",
   "bills",
   "tags",
-  "diet_sessions",
+  "council_sessions",
 ] as const;
 
 export async function clearAllData(supabase: AdminClient) {

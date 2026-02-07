@@ -1,8 +1,8 @@
 import {
-  AlertCircle,
   CheckCircle,
   Clock,
   FileText,
+  Gavel,
   Settings,
   XCircle,
 } from "lucide-react";
@@ -18,24 +18,28 @@ export const BILL_STATUS_CONFIG: Record<
     icon: Settings,
     color: "text-gray-600 bg-gray-50",
   },
-  introduced: {
+  submitted: {
     icon: FileText,
     color: "text-blue-600 bg-blue-50",
   },
-  in_originating_house: {
+  in_committee: {
     icon: Clock,
     color: "text-yellow-600 bg-yellow-50",
   },
-  in_receiving_house: {
-    icon: AlertCircle,
+  in_plenary: {
+    icon: Gavel,
     color: "text-orange-600 bg-orange-50",
   },
-  enacted: {
+  approved: {
     icon: CheckCircle,
     color: "text-green-600 bg-green-50",
   },
   rejected: {
     icon: XCircle,
     color: "text-red-600 bg-red-50",
+  },
+  withdrawn: {
+    icon: XCircle,
+    color: "text-gray-500 bg-gray-50",
   },
 };

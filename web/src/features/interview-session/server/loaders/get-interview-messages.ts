@@ -1,6 +1,6 @@
 import "server-only";
 
-import { createAdminClient } from "@mirai-gikai/supabase";
+import { createAdminClient } from "@chofu-gikai/supabase";
 import type { InterviewMessage } from "../../shared/types";
 import { verifySessionOwnership } from "../utils/verify-session-ownership";
 

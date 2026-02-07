@@ -1,4 +1,4 @@
-import type { Database } from "@mirai-gikai/supabase";
+import type { Database } from "@chofu-gikai/supabase";
 
 export type InterviewSession =
   Database["public"]["Tables"]["interview_sessions"]["Row"];

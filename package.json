@@ -1,5 +1,5 @@
 {
-  "name": "@mirai-gikai/root",
+  "name": "@chofu-gikai/root",
   "version": "1.0.0",
   "private": true,
   "scripts": {
@@ -7,8 +7,8 @@
     "db:migrate": "npx supabase migration up --include-all && pnpm run db:types:gen",
     "db:reset": "dotenv -e .env -- npx supabase db reset && pnpm db:types:gen && pnpm seed",
     "dev": "dotenv -e .env -- pnpm -r --stream --parallel run dev",
-    "seed": "dotenv -e .env -- pnpm --filter @mirai-gikai/seed seed",
-    "seed:csv": "dotenv -e .env -- pnpm --filter @mirai-gikai/seed seed:csv",
+    "seed": "dotenv -e .env -- pnpm --filter @chofu-gikai/seed seed",
+    "seed:csv": "dotenv -e .env -- pnpm --filter @chofu-gikai/seed seed:csv",
     "test": "pnpm -r --parallel run test",
     "typecheck": "pnpm -r run typecheck",
     "lint": "biome format . && biome lint .",
@@ -26,5 +26,15 @@
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx}": "pnpm run lint:fix"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@tailwindcss/oxide",
+      "@vercel/speed-insights",
+      "esbuild",
+      "protobufjs",
+      "sharp",
+      "simple-git-hooks"
+    ]
   }
 }

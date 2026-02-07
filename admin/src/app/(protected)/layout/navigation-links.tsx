@@ -6,7 +6,8 @@ import { cn } from "@/lib/utils";
 
 const navigationLinks = [
   { href: "/bills", label: "議案管理" },
-  { href: "/diet-sessions", label: "国会会期管理" },
+  { href: "/council-sessions", label: "議会会期管理" },
+  { href: "/scraper", label: "スクレイピング" },
   { href: "/tags", label: "タグ管理" },
 ];
 

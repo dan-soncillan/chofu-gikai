@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "みらい議会 Admin",
-  description: "みらい議会の管理者向けダッシュボード",
+  title: "調布市議会ウォッチ Admin",
+  description: "調布市議会ウォッチの管理者向けダッシュボード",
 };
 
 export default function RootLayout({

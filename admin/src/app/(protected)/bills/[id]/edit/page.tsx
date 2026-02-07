@@ -5,9 +5,7 @@ import { BillEditForm } from "@/features/bills-edit/components/bill-edit-form";
 import { BillTagsForm } from "@/features/bills-edit/components/bill-tags-form";
 import { getBillById } from "@/features/bills-edit/loaders/get-bill-by-id";
 import { getBillTagIds } from "@/features/bills-edit/loaders/get-bill-tag-ids";
-import { loadDietSessions } from "@/features/diet-sessions/loaders/load-diet-sessions";
-import { StanceForm } from "@/features/mirai-stance/components/stance-form";
-import { getStanceByBillId } from "@/features/mirai-stance/loaders/get-stance-by-bill-id";
+import { loadCouncilSessions } from "@/features/council-sessions/loaders/load-council-sessions";
 import { loadTags } from "@/features/tags/loaders/load-tags";
 
 interface BillEditPageProps {
@@ -18,14 +16,12 @@ interface BillEditPageProps {
 
 export default async function BillEditPage({ params }: BillEditPageProps) {
   const { id } = await params;
-  const [bill, stance, allTags, selectedTagIds, dietSessions] =
-    await Promise.all([
-      getBillById(id),
-      getStanceByBillId(id),
-      loadTags(),
-      getBillTagIds(id),
-      loadDietSessions(),
-    ]);
+  const [bill, allTags, selectedTagIds, councilSessions] = await Promise.all([
+    getBillById(id),
+    loadTags(),
+    getBillTagIds(id),
+    loadCouncilSessions(),
+  ]);
 
   if (!bill) {
     notFound();
@@ -49,8 +45,7 @@ export default async function BillEditPage({ params }: BillEditPageProps) {
       </div>
 
       <div className="space-y-6">
-        <BillEditForm bill={bill} dietSessions={dietSessions} />
-        <StanceForm billId={bill.id} stance={stance} billStatus={bill.status} />
+        <BillEditForm bill={bill} councilSessions={councilSessions} />
         <BillTagsForm
           billId={bill.id}
           allTags={allTags}

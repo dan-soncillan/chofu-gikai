@@ -1,7 +1,7 @@
 import "server-only";
 
-import type { Database } from "@mirai-gikai/supabase";
-import { createAdminClient } from "@mirai-gikai/supabase";
+import type { Database } from "@chofu-gikai/supabase";
+import { createAdminClient } from "@chofu-gikai/supabase";
 import type { LanguageModelUsage } from "ai";
 
 import {

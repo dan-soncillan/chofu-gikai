@@ -1,4 +1,4 @@
-import { createAdminClient } from "@mirai-gikai/supabase";
+import { createAdminClient } from "@chofu-gikai/supabase";
 import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
 import type { BillWithContent } from "../../shared/types";
 import { getBillContentWithDifficulty } from "./helpers/get-bill-content";
@@ -14,12 +14,16 @@ export async function getBillByIdAdmin(
   const difficultyLevel = await getDifficultyLevel();
   const supabase = createAdminClient();
 
-  // 基本的なbill情報、見解、コンテンツ、タグを並列取得
+  // 基本的なbill情報、投票結果、コンテンツ、タグを並列取得
   // ステータスに関係なく取得（管理者用）
-  const [billResult, miraiStanceResult, billContent, tagsResult] =
+  const [billResult, voteResultResult, billContent, tagsResult] =
     await Promise.all([
       supabase.from("bills").select("*").eq("id", id).single(),
-      supabase.from("mirai_stances").select("*").eq("bill_id", id).single(),
+      supabase
+        .from("council_vote_results")
+        .select("*")
+        .eq("bill_id", id)
+        .single(),
       getBillContentWithDifficulty(id, difficultyLevel),
       supabase.from("bills_tags").select("tags(id, label)").eq("bill_id", id),
     ]);
@@ -30,7 +34,7 @@ export async function getBillByIdAdmin(
     return null;
   }
 
-  const { data: miraiStance } = miraiStanceResult;
+  const { data: voteResult } = voteResultResult;
   const { data: billTags } = tagsResult;
 
   // タグデータを整形
@@ -42,7 +46,16 @@ export async function getBillByIdAdmin(
 
   return {
     ...bill,
-    mirai_stance: miraiStance || undefined,
+    vote_result: voteResult
+      ? {
+          result:
+            voteResult.for_count > voteResult.against_count
+              ? ("passed" as const)
+              : ("rejected" as const),
+          votes_for: voteResult.for_count,
+          votes_against: voteResult.against_count,
+        }
+      : undefined,
     bill_content: billContent || undefined,
     tags,
   };

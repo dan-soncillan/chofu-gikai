@@ -8,8 +8,8 @@ import {
 } from "@/components/layouts/legal-page-layout";
 
 export const metadata: Metadata = {
-  title: "プライバシーポリシー | みらい議会",
-  description: "みらい議会のプライバシーポリシー",
+  title: "プライバシーポリシー | 調布市議会ウォッチ",
+  description: "調布市議会ウォッチのプライバシーポリシー",
 };
 
 export default function PrivacyPage() {
@@ -17,7 +17,7 @@ export default function PrivacyPage() {
     <LegalPageLayout
       className="bg-transparent pt-24 md:pt-12"
       title="プライバシーポリシー"
-      description="みらい議会における個人情報の取り扱いについてご説明します。"
+      description="調布市議会ウォッチにおける個人情報の取り扱いについてご説明します。"
     >
       <Container className="space-y-8">
         <section className="space-y-4">
@@ -81,7 +81,7 @@ export default function PrivacyPage() {
         <section className="space-y-4">
           <LegalSectionTitle>6. 個人情報の保管期間</LegalSectionTitle>
           <LegalParagraph>
-            取得した個人情報は、政治資金規正法等の法令に基づき、必要な期間（原則として7年間）保管した後、適切な方法により廃棄・削除いたします。
+            取得した個人情報は、法令に基づき、必要な期間保管した後、適切な方法により廃棄・削除いたします。
           </LegalParagraph>
         </section>
 
@@ -100,8 +100,7 @@ export default function PrivacyPage() {
             個人情報の確認・修正・削除・利用停止等をご希望される場合は、下記のお問い合わせ窓口までご連絡ください。なお、ご請求内容がご本人によるものであることが確認できた場合に限り、必要な調査を行い、その結果に基づき適切な対応を行います。
           </LegalParagraph>
           <LegalParagraph>お問い合わせ窓口</LegalParagraph>
-          <LegalParagraph>チームみらい 個人情報保護管理責任者</LegalParagraph>
-          <LegalParagraph>support@team-mir.ai</LegalParagraph>
+          <LegalParagraph>調布市議会ウォッチ 運営者</LegalParagraph>
         </section>
       </Container>
     </LegalPageLayout>

@@ -1,5 +1,5 @@
-import type { Database } from "@mirai-gikai/supabase";
-import { createAdminClient } from "@mirai-gikai/supabase";
+import type { Database } from "@chofu-gikai/supabase";
+import { createAdminClient } from "@chofu-gikai/supabase";
 import { unstable_cache } from "next/cache";
 import { CACHE_TAGS } from "@/lib/cache-tags";
 

@@ -17,7 +17,7 @@ export function MainLayout({ children }: MainLayoutProps) {
     <div
       className={cn(
         "relative max-w-[700px] mx-auto sm:shadow-lg md:mt-24",
-        // TOPページと法案詳細ページのみ、チャットサイドバー用のオフセット
+        // TOPページと議案詳細ページのみ、チャットサイドバー用のオフセット
         useSidebarLayout && "pc:mr-[500px] xl:ml-[calc(calc(100vw-1180px)/2)]"
       )}
     >

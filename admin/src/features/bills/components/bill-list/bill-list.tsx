@@ -25,13 +25,7 @@ import { PreviewButton } from "./preview-button";
 import { PublishStatusBadge } from "./publish-status-badge";
 import { ViewButton } from "./view-button";
 
-function StatusBadge({
-  status,
-  originatingHouse,
-}: {
-  status: BillStatus;
-  originatingHouse: Bill["originating_house"];
-}) {
+function StatusBadge({ status }: { status: BillStatus }) {
   const config = BILL_STATUS_CONFIG[status];
   const Icon = config.icon;
 
@@ -40,7 +34,7 @@ function StatusBadge({
       className={`inline-flex items-center gap-1.5 py-1 rounded-full text-sm font-bold`}
     >
       <Icon className="h-4 w-4" />
-      <span>{getBillStatusLabel(status, originatingHouse)}</span>
+      <span>{getBillStatusLabel(status)}</span>
     </div>
   );
 }
@@ -72,10 +66,7 @@ function BillCard({ bill }: { bill: Bill }) {
       <CardContent>
         <div className="text-sm">
           <div className="mb-2 flex items-center gap-2">
-            <StatusBadge
-              status={bill.status}
-              originatingHouse={bill.originating_house}
-            />
+            <StatusBadge status={bill.status} />
             <div className="font-medium text-gray-900">
               {bill.status_note || "-"}
             </div>

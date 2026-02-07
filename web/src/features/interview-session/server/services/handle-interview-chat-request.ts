@@ -46,7 +46,7 @@ export async function handleInterviewChatRequest({
   currentStage,
   isRetry = false,
 }: InterviewChatRequestParams) {
-  // インタビュー設定と法案情報を取得
+  // インタビュー設定と議案情報を取得
   const [interviewConfig, bill] = await Promise.all([
     getInterviewConfigAdmin(billId),
     getBillByIdAdmin(billId),

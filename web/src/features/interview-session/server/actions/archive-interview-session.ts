@@ -1,6 +1,6 @@
 "use server";
 
-import { createAdminClient } from "@mirai-gikai/supabase";
+import { createAdminClient } from "@chofu-gikai/supabase";
 import { verifySessionOwnership } from "../utils/verify-session-ownership";
 
 interface ArchiveInterviewSessionResult {
